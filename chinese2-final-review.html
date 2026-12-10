@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinese 2 Final Review</title>
+<meta name="claude:search" content="A study tool for a Chinese level 2 final in traditional characters. A study guide covers vocabulary, measure words, sentence patterns and traps for food, breakfast, shopping, clothes and home, with flashcards and audio. Endless drills practice vocab recognition (character to meaning, meaning to character, listening), menu-price math, odd-one-out, and picking which of five drawn people matches a clothing description, and a 50-question scantron-style practice test grades listening and reading. Looks like a red-ink answer sheet with pencil bubbles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: crisp, encouraging, nothing extra
+   IDEA a scantron answer sheet crossed with a textbook glossary: red-ink rules, pencil bubbles, 楷書 characters
+   PICTURE topic bubbles in the red header; one big flip card; a bubble answer sheet; a home floor plan
+   COLOUR white paper, scantron red leading, graphite ink, highlighter yellow for traps
+   TYPE LXGW WenKai TC for characters, Figtree for English
+   LAYOUT red band + sticky tabs; guide sections as multi-column word lists, stacking to one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141313);--ink:light-dark(#1b1a19,#efedea);--mut:light-dark(#625f5b,#aaa6a1);--red:light-dark(#c62a2f,#ff7d75);--redbg:light-dark(#c62a2f,#7d1a1e);--tint:light-dark(#fdf0ef,#241a19);--card:light-dark(#ffffff,#1c1a19);--line:light-dark(#ecd3d1,#3b2b2a);--hl:light-dark(#fff1a6,#463c0b);--ok:light-dark(#11804a,#53d690)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.zh{font-family:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB","Noto Sans TC",serif}
+.mix{font-family:Figtree,"LXGW WenKai TC","Kaiti TC","BiauKai","Noto Sans TC",sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{line-height:1.1;letter-spacing:-.01em;margin:0}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--redbg);color:#fff}
+.hero .wrap{display:grid;gap:20px}
+.hero h1{font-size:clamp(38px,6vw,56px);font-weight:700}
+.hero h1 small{display:block;font-family:Figtree,sans-serif;font-size:clamp(18px,2.4vw,22px);font-weight:600;opacity:.92;margin-top:10px;letter-spacing:0}
+.exam{margin:0;font-size:16px;opacity:.95;max-width:64ch}
+.bubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:700px}
+.bubs button{background:none;border:0;padding:0;display:grid;justify-items:center;gap:6px;color:#fff;font-size:15px}
+.bubs .bb{width:clamp(52px,11vw,78px);aspect-ratio:1;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font-size:clamp(24px,5vw,38px);transition:background .2s,color .2s}
+.bubs button:hover .bb,.bubs button:focus-visible .bb{background:#fff;color:#c62a2f}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabs .wrap{display:flex;gap:4px}
+.tabs a{flex:1 1 0;display:grid;justify-items:center;line-height:1.25;padding:10px 4px 8px;min-height:44px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;border-bottom:3px solid transparent}
+.tabs a .zh{font-size:21px;color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--red);border-bottom-color:var(--red)}
+.tabs a[aria-current=page] .zh{color:var(--red)}
+</style>
+<header class="hero band"><div class="wrap">
+<h1 class="zh">中文二 期末考複習<small>Chinese 2 final review · traditional characters</small></h1>
+<p class="exam">Scantron, 100 points: <b>vocabulary</b>, <b>listening</b>, <b>reading</b> and <b>sentence patterns</b>. Five topics. Tap one to jump to it.</p>
+<div class="bubs">
+<button data-go="g-food"><span class="bb zh">菜</span><span class="zh">中國菜</span></button>
+<button data-go="g-breakfast"><span class="bb zh">早</span><span class="zh">吃早餐</span></button>
+<button data-go="g-shop"><span class="bb zh">買</span><span class="zh">買東西</span></button>
+<button data-go="g-clothes"><span class="bb zh">衣</span><span class="zh">衣服</span></button>
+<button data-go="g-home"><span class="bb zh">家</span><span class="zh">我的家</span></button>
+</div>
+</div></header>
+
+<nav class="tabs" aria-label="Views"><div class="wrap">
+<a href="#guide"><span class="zh">複習</span>Guide</a>
+<a href="#cards"><span class="zh">字卡</span>Flashcards</a>
+<a href="#drills"><span class="zh">練習</span>Drills</a>
+<a href="#test"><span class="zh">模擬考</span>Test</a>
+</div></nav>
+
+<main>
+<section id="v-guide" class="view">
+<style>
+.jump{display:flex;gap:8px;padding:14px max(5vw,16px) 4px;max-width:calc(1240px + 10vw);margin:0 auto}
+.jump button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-size:15px}
+.jump button:hover{border-color:var(--red);color:var(--red)}
+.lead{padding:6px max(5vw,16px) 18px;margin:0 auto;max-width:calc(1240px + 10vw);color:var(--mut);font-size:15px}
+.sec{padding:clamp(26px,3.5vw,44px) max(5vw,16px);border-top:1px solid var(--line)}
+.sec header{display:grid;gap:6px;margin-bottom:18px}
+.sec h2{font-size:clamp(32px,4.4vw,44px);font-weight:700}
+.sec h2 .en{font-family:Figtree,sans-serif;font-size:.48em;color:var(--mut);font-weight:600;margin-left:12px;letter-spacing:0}
+.sec header p{margin:0;color:var(--mut);max-width:70ch}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 28px;align-items:start}
+.grp h3{font-size:15px;font-weight:800;color:var(--red);padding-bottom:6px;border-bottom:2px solid var(--red)}
+.w{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 4px;min-height:44px;line-height:1.3}
+.w:hover{background:var(--tint)}
+.w .zh{grid-row:1/3;align-self:center;font-size:22px;min-width:2.4em}
+.py{color:var(--red);font-size:14px}
+.en{font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:26px;align-items:start}
+.box{background:var(--tint);border-radius:14px;padding:18px clamp(14px,2.5vw,24px)}
+.sec>.wrap>.box{margin-top:26px}
+.dh{font-size:19px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pill{border:1.5px solid var(--red);color:var(--red);background:none;border-radius:999px;padding:6px 14px;min-height:38px;font-size:14px;font-weight:700}
+.dlg{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.dlg li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;align-items:start}
+.who{font-weight:700;color:var(--red);padding-top:9px;font-size:16px}
+.line{display:grid;text-align:left;background:none;border:0;padding:6px 8px;border-radius:8px;width:100%;line-height:1.35}
+.line:hover{background:var(--card)}
+.line .zh{font-size:21px}
+.line .py{color:var(--mut)}
+.qa{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qa li{border-bottom:1px solid var(--line);padding-bottom:8px}
+.qa .ans{padding-left:22px}
+.note{font-size:15px;color:var(--mut);margin:10px 0 0}
+</style>
+<div class="jump scroll" aria-label="Jump to a topic">
+<button data-go="g-food"><span class="zh">中國菜</span> Food</button>
+<button data-go="g-breakfast"><span class="zh">吃早餐</span> Breakfast</button>
+<button data-go="g-shop"><span class="zh">買東西</span> Shopping</button>
+<button data-go="g-clothes"><span class="zh">衣服</span> Clothes</button>
+<button data-go="g-home"><span class="zh">我的家</span> Home</button>
+<button data-go="g-menu"><span class="zh">菜單</span> Menu math</button>
+<button data-go="g-odd">Odd one out</button>
+<button data-go="g-mw"><span class="zh">量詞</span> Measure words</button>
+<button data-go="g-sp"><span class="zh">句型</span> Patterns</button>
+<button data-go="g-traps">Scantron traps</button>
+</div>
+<p class="lead">Tap any word or sentence to hear it. Quiz yourself on these words in <a href="#drills">Drills</a>. Word lists follow common Level 2 textbooks; where your teacher’s list uses a different word (早餐 vs 早飯), go with your teacher’s.</p>
+
+<section class="sec" id="g-food"><div class="wrap">
+<header><h2 class="zh">中國菜<span class="en">Chinese food</span></h2><p>Dishes, ingredients, the five tastes, and what you say at a restaurant.</p></header>
+<div class="groups" data-words="food"></div>
+<div class="box"><h3 class="dh">At the restaurant <button class="pill" data-dlg-say="food">▶ Play all</button></h3><ol class="dlg" data-dlg="food"></ol></div>
+</div></section>
+
+<section class="sec" id="g-breakfast"><div class="wrap">
+<header><h2 class="zh">吃早餐<span class="en">Eating breakfast</span></h2><p>Breakfast-shop food, how to order, and the questions you’ll be asked about your breakfast.</p></header>
+<div class="groups" data-words="breakfast"></div>
+<div class="duo">
+<div class="box"><h3 class="dh">Ordering at a breakfast shop <button class="pill" data-dlg-say="breakfast">▶ Play all</button></h3><ol class="dlg" data-dlg="breakfast"></ol></div>
+<div class="box"><h3 class="dh">Questions and answers</h3><ol class="qa" id="qa"></ol><p class="note">Have you eaten? Yes: 吃了. Not yet: 還沒吃 (never 沒吃了).</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="g-shop"><div class="wrap">
+<header><h2 class="zh">買東西<span class="en">Shopping</span></h2><p>Stores, money, bargaining, and things to buy. Measure words have their own section below.</p></header>
+<div class="groups" data-words="shop"></div>
+<div class="duo">
+<div class="box"><h3 class="dh">At the market <button class="pill" data-dlg-say="shop">▶ Play all</button></h3><ol class="dlg" data-dlg="shop"></ol></div>
+<style>
+.mt{width:100%;border-collapse:collapse;font-size:16px}
+.mt th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:4px 6px;border-bottom:2px solid var(--red)}
+.mt td{padding:6px;border-bottom:1px solid var(--line)}
+.mt td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.mt button{background:none;border:0;padding:0;font-size:20px;text-align:left}
+</style>
+<div class="box"><h3 class="dh">Saying prices</h3>
+<table class="mt"><thead><tr><th>Price</th><th>Say it</th></tr></thead><tbody>
+<tr><td>$2</td><td><button class="zh" data-say="兩塊錢">兩塊錢</button> not 二塊</td></tr>
+<tr><td>$12 · $22</td><td><button class="zh" data-say="十二塊，二十二塊">十二塊 · 二十二塊</button></td></tr>
+<tr><td>$3.50</td><td><button class="zh" data-say="三塊五毛">三塊五(毛)</button></td></tr>
+<tr><td>$0.25</td><td><button class="zh" data-say="兩毛五分">兩毛五(分)</button></td></tr>
+<tr><td>$108</td><td><button class="zh" data-say="一百零八塊">一百零八塊</button></td></tr>
+<tr><td>$150</td><td><button class="zh" data-say="一百五十塊">一百五(十)塊</button></td></tr>
+</tbody></table>
+<p class="note mix">Spoken 塊 / 毛 = written 元 / 角.</p>
+<p class="note mix"><b>打折:</b> the number is what you <b>pay</b>. 打八折 = pay 80% (20% off). 打九折 = 10% off. 打五折 = half price. $50 打八折 → $40.</p>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="g-clothes"><div class="wrap">
+<header><h2 class="zh">衣服<span class="en">Clothes</span></h2><p>Items, colors, and the verbs that go with them.</p></header>
+<div class="groups" data-words="clothes"></div>
+<style>
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:6px 14px}
+.sw{display:flex;gap:10px;align-items:center;background:none;border:0;text-align:left;padding:6px;border-radius:10px;min-height:48px;line-height:1.25}
+.sw:hover{background:var(--card)}
+.sw i{width:36px;height:36px;border-radius:50%;flex:none;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.sw .zh{font-size:20px;display:block}
+.sw .py{margin-right:6px}
+.vv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:10px}
+.vv>div{background:var(--card);border-radius:12px;padding:14px}
+.vbig{background:none;border:0;padding:0;font-size:56px;line-height:1;color:var(--red);margin-right:8px}
+.vv b{font-size:18px}
+.vv p{margin:6px 0 0;font-size:16px}
+@media(max-width:600px){.vv{grid-template-columns:1fr}}
+</style>
+<div class="box"><h3 class="dh"><span class="zh">顏色</span> Colors</h3><div class="colors" id="colors"></div>
+<p class="note mix">深 = dark (深藍色 navy), 淺 = light (淺綠色). Ask: 你要什麼顏色的？ Answer: 我要紅的。</p></div>
+<div class="duo">
+<div class="box"><h3 class="dh"><span class="zh">穿</span> or <span class="zh">戴</span>?</h3>
+<div class="vv">
+<div><button class="vbig zh" data-say="穿">穿</button><b>chuān</b><p class="mix">Clothes and anything you step or slip into: 衣服、襯衫、毛衣、外套、褲子、裙子、鞋、襪子</p></div>
+<div><button class="vbig zh" data-say="戴">戴</button><b>dài</b><p class="mix">Accessories: 帽子、眼鏡、手錶、手套、圍巾、口罩</p></div>
+</div>
+<button class="line" data-say="他穿著一件白襯衫，戴著一副眼鏡。"><span class="zh">他穿著一件白襯衫，戴著一副眼鏡。</span><span class="en">He’s wearing a white shirt and glasses.</span></button>
+<p class="note mix">A tie is 打領帶. Try on: 試試 / 試穿. Take off: 脫.</p>
+</div>
+<div class="box"><h3 class="dh">Buying a shirt <button class="pill" data-dlg-say="clothes">▶ Play all</button></h3><ol class="dlg" data-dlg="clothes"></ol></div>
+</div>
+<div class="box"><h3 class="dh">Picture questions: who is it?</h3>
+<div class="duo" style="margin-top:0">
+<div>
+<p class="mix" style="margin:0 0 8px">You see five people and read one description. Check every item and cross out anyone who misses even one.</p>
+<button class="line" data-say="這個人穿著一件白色的T恤和一條藍色的短褲，還戴著一頂紅色的帽子，可是沒戴眼鏡。"><span class="zh">這個人穿著一件白色的T恤和一條藍色的短褲，還戴著一頂紅色的帽子，可是沒戴眼鏡。</span><span class="en">This person is wearing a white T-shirt and blue shorts, and a red hat, but no glasses.</span></button>
+</div>
+<ul class="steps mix">
+<li><b>穿著 / 戴著 = is wearing.</b> Each item is number + measure word + color + 的 + item: 一件紅色的毛衣.</li>
+<li><b>Match the item and the color.</b> A red 毛衣 is not a red 外套, and a black 裙子 is not black 褲子.</li>
+<li><b>還 = also. 可是沒戴… = but isn’t wearing….</b></li>
+<li><b>Expect a trap person</b> who matches everything except one detail. Practice in <a href="#drills">Drills</a>.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="g-home"><div class="wrap">
+<header><h2 class="zh">我的家<span class="en">My home</span></h2><p>Rooms, furniture, location words, and giving directions.</p></header>
+<div class="groups" data-words="home"></div>
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--ink);border-radius:6px;background:var(--card);margin-bottom:12px}
+.room{display:grid;place-content:center;justify-items:center;text-align:center;min-height:104px;padding:8px 4px;background:none;border:1.5px solid var(--ink);line-height:1.25}
+.room:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.room .zh{font-size:24px}
+.room small{font-size:13px;color:var(--mut)}
+.hall{grid-column:1/-1;display:flex;gap:8px;justify-content:center;align-items:center;min-height:44px;color:var(--mut);font-size:18px;border-inline:1.5px solid var(--ink)}
+.hall small{font-family:Figtree,sans-serif;font-size:13px}
+.pat{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.pat b{display:block;font-size:16px}
+</style>
+<div class="duo">
+<div class="box"><h3 class="dh">Floor plan: tap a room or a sentence</h3>
+<div class="plan">
+<button class="room" data-say="臥室"><span class="zh">臥室</span><small>bedroom</small></button>
+<button class="room" data-say="浴室"><span class="zh">浴室</span><small>bathroom</small></button>
+<button class="room" data-say="書房"><span class="zh">書房</span><small>study</small></button>
+<div class="hall zh">走廊 <small>hallway</small></div>
+<button class="room" data-say="廚房"><span class="zh">廚房</span><small>kitchen</small></button>
+<button class="room" data-say="飯廳"><span class="zh">飯廳</span><small>dining room</small></button>
+<button class="room" data-say="客廳"><span class="zh">客廳</span><small>living room</small></button>
+</div>
+<button class="line" data-say="浴室在臥室和書房的中間。"><span class="zh">浴室在臥室和書房的中間。</span><span class="en">The bathroom is between the bedroom and the study.</span></button>
+<button class="line" data-say="書房在浴室的右邊。"><span class="zh">書房在浴室的右邊。</span><span class="en">The study is to the right of the bathroom.</span></button>
+<button class="line" data-say="廚房在飯廳的左邊。"><span class="zh">廚房在飯廳的左邊。</span><span class="en">The kitchen is to the left of the dining room.</span></button>
+<button class="line" data-say="客廳在書房的對面。"><span class="zh">客廳在書房的對面。</span><span class="en">The living room is across (the hall) from the study.</span></button>
+<button class="line" data-say="飯廳旁邊是客廳。"><span class="zh">飯廳旁邊是客廳。</span><span class="en">Next to the dining room is the living room.</span></button>
+</div>
+<div class="box"><h3 class="dh">Three ways to say where things are</h3>
+<ol class="pat">
+<li><b>Place + 有 + thing</b><button class="line" data-say="客廳裡有一張沙發。"><span class="zh">客廳裡有一張沙發。</span><span class="en">There’s a sofa in the living room. (Asks: 客廳裡有什麼？)</span></button></li>
+<li><b>Thing + 在 + place</b><button class="line" data-say="沙發在電視的對面。"><span class="zh">沙發在電視的對面。</span><span class="en">The sofa is across from the TV. (Asks: 沙發在哪兒？)</span></button></li>
+<li><b>Place + 是 + thing</b><button class="line" data-say="沙發旁邊是一盞燈。"><span class="zh">沙發旁邊是一盞燈。</span><span class="en">Next to the sofa is a lamp.</span></button></li>
+</ol>
+<p class="note mix">Ordinary nouns need a location word: 在桌子上、在書包裡. Place names don’t: 在學校、在台灣. 上面 = 上邊, 前面 = 前邊 (-面 and -邊 swap freely).</p>
+<p class="note mix">Directions: <button class="line" data-say="從我家往前一直走，到第二個路口往右轉，就到了。"><span class="zh">從我家往前一直走，到第二個路口往右轉，就到了。</span><span class="en">From my house go straight, turn right at the second intersection, and you’re there.</span></button></p>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="g-menu"><div class="wrap">
+<header><h2 class="zh">菜單<span class="en">Menu math</span></h2><p>A paragraph describes people ordering from a menu, and you work out what it cost. Get endless new orders in <a href="#drills">Drills</a>.</p></header>
+<style>
+.menu{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px clamp(12px,2.5vw,22px)}
+.menu h4{text-align:center;font-size:28px;color:var(--red);padding-bottom:8px;border-bottom:2px solid var(--red);margin-bottom:4px}
+.mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 26px}
+.menu h5{margin:12px 0 2px;font-size:14px;color:var(--red);font-weight:800}
+.mi{display:flex;align-items:baseline;gap:6px;width:100%;background:none;border:0;padding:4px 2px;text-align:left;min-height:40px}
+.mi:hover{background:var(--tint)}
+.mi .nm{font-size:19px}
+.mmw{font-size:14px;color:var(--mut)}
+.dots{flex:1;border-bottom:2px dotted var(--line);min-width:12px}
+.mp{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mnote{margin:8px 0 0;font-size:13px;color:var(--mut);text-align:right}
+.steps{margin:0;padding-left:1.3em;display:grid;gap:9px}
+.steps li{font-size:16px}
+.oddx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.ox{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.ox .ph{display:flex;flex-wrap:wrap;gap:6px}
+.ox .ph span{font-size:19px;padding:2px 10px;border-radius:999px;background:var(--tint)}
+.ox .ph .odd{background:var(--hl);box-shadow:inset 0 0 0 2px var(--red)}
+.ox p{margin:0;font-size:15px;color:var(--mut)}
+</style>
+<div class="duo" style="margin-top:0">
+<div id="g-menu-card"></div>
+<div class="box"><h3 class="dh">How to solve it</h3>
+<ol class="steps mix">
+<li><b>Mark every food with its number and measure word.</b> 兩碗牛肉麵 = 2 × 150.</li>
+<li><b>各 means each person.</b> 我們三個人各要了一杯豆漿 = 3 cups, not 1.</li>
+<li><b>又 / 還 / 再 add more.</b> 又要了一個包子 adds one bun.</li>
+<li><b>不要了 cancels.</b> Take that item off the bill.</li>
+<li><b>打八折 = × 0.8, 打九折 = × 0.9.</b> Do it last, on the whole total.</li>
+<li><b>找 is change:</b> money paid − total. 五百 = 500, 一千 = 1000.</li>
+<li><b>Re-read what they ask:</b> everyone (一共), one person (爸爸的), or food only (not drinks)?</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="g-odd"><div class="wrap">
+<header><h2>Odd one out<span class="en zh">哪個不一樣？</span></h2><p>Four phrases, one doesn’t belong. Name the group each one is in before you choose. More in <a href="#drills">Drills</a>.</p></header>
+<div class="oddx" id="oddx"></div>
+<p class="note mix">Look past the noun to the verb or measure word: 穿 vs 戴, and 件 vs 條 vs 雙. Groups that show up most: drinks vs foods, tastes vs colors, rooms vs furniture, location words vs directions, asking the price vs ordering.</p>
+</div></section>
+
+<section class="sec" id="g-mw"><div class="wrap">
+<header><h2 class="zh">量詞<span class="en">Measure words</span></h2><p>Number + measure word + noun: 一件襯衫, 兩條褲子. Same with 這 / 那 / 哪: 這件、那條、哪雙？</p></header>
+<style>
+.mwt{width:100%;border-collapse:collapse}
+.mwt th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--red)}
+.mwt td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mwt .gr td{font-weight:800;color:var(--red);padding-top:18px;font-size:15px}
+.mwt .mw button{background:none;border:0;padding:0;font-size:28px;color:var(--ink);min-width:44px;text-align:left}
+.mwt td:nth-child(2){color:var(--red);white-space:nowrap}
+.mwt td:nth-child(4){font-size:19px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-family:Figtree,sans-serif;font-size:13px}.stack .gr td{padding-inline-start:0}.stack td:empty{display:none}}
+</style>
+<div class="scroll"><table class="mwt stack"><thead><tr><th>MW</th><th>Pinyin</th><th>Used for</th><th>Examples</th></tr></thead><tbody id="mw-body"></tbody></table></div>
+</div></section>
+
+<section class="sec" id="g-sp"><div class="wrap">
+<header><h2 class="zh">句型<span class="en">Sentence patterns</span></h2><p>The grammar the scantron tests. Tap the example to hear it.</p></header>
+<style>
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 32px}
+.spi{border-bottom:1px solid var(--line);padding:12px 0;display:grid;gap:3px;justify-items:start}
+.spi b{font-size:16px}
+.spi button{font-size:22px;text-align:left;background:none;border:0;padding:0;line-height:1.35}
+.spi span{color:var(--mut);font-size:15px}
+</style>
+<div class="sp mix" id="sp"></div>
+</div></section>
+
+<section class="sec" id="g-traps"><div class="wrap">
+<header><h2>Scantron traps<span class="en zh">考試陷阱</span></h2><p>The wrong answers that look right. Read these the night before.</p></header>
+<style>
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;counter-reset:t;padding:0;margin:0;list-style:none}
+.traps li{background:var(--hl);border-radius:12px;padding:14px 16px 14px 56px;position:relative;font-size:16px}
+.traps li::before{counter-increment:t;content:counter(t);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+</style>
+<ol class="traps mix">
+<li><b>兩, not 二, before a measure word:</b> 兩件衣服、兩塊錢. But 十二、二十二 use 二.</li>
+<li><b>穿 vs 戴:</b> 穿 clothes, pants, shoes, socks. 戴 hats, glasses, watches, gloves, scarves, masks.</li>
+<li><b>件 vs 條 vs 雙:</b> 件 for tops and jackets, 條 for pants, skirts and scarves, 雙 for shoes and socks.</li>
+<li><b>還是 vs 或者:</b> 還是 asks a choice question (茶還是咖啡？). 或者 is “or” in a statement.</li>
+<li><b>No 很 after 比:</b> 這件比那件貴一點兒 / 貴多了. Never 比那件很貴.</li>
+<li><b>有一點兒 + adj</b> complains (有一點兒大). <b>adj + 一點兒</b> compares or asks (小一點兒的).</li>
+<li><b>Didn’t = 沒 + verb, no 了:</b> 我沒買. Not yet = 還沒買.</li>
+<li><b>打八折 = 20% off.</b> You pay 80%, so $100 becomes $80.</li>
+<li><b>在 + noun + 上/裡:</b> 在桌子上、在書包裡. Place names skip it: 在學校.</li>
+<li><b>有 starts with the place, 在 starts with the thing:</b> 桌子上有書 / 書在桌子上.</li>
+<li><b>Spoken vs written money:</b> 塊 = 元, 毛 = 角. $3.50 is 三塊五.</li>
+<li><b>怎麼賣 vs 多少錢:</b> 怎麼賣 asks the price per unit (一斤四十塊). 多少錢 asks the total.</li>
+</ol>
+</div></section>
+</section>
+
+<section id="v-cards" class="view band" hidden><div class="wrap fc">
+<style>
+.fc{display:grid;gap:16px;max-width:760px}
+.fc h2{font-size:clamp(32px,4.4vw,44px)}
+.decks{display:flex;gap:8px;flex-wrap:wrap}
+.decks button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-size:15px;display:flex;gap:8px;align-items:center}
+.decks .n{font-size:13px;color:var(--mut)}
+.decks button[aria-pressed=true]{background:var(--redbg);border-color:var(--redbg);color:#fff}
+.decks button[aria-pressed=true] .n{color:#fff;opacity:.85}
+.fopts{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;font-size:15px}
+.fopts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.fopts input{width:20px;height:20px;accent-color:var(--redbg)}
+.ghost{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 16px;min-height:44px;font-weight:600}
+.card{perspective:1400px;cursor:pointer;height:clamp(270px,48vw,360px);border-radius:20px}
+.inner{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.card.nt .inner{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:40px 20px;border:2px solid var(--line);background:var(--card)}
+.face.back{transform:rotateY(180deg);background:var(--tint);border-color:var(--red)}
+.fz{font-size:clamp(60px,14vw,108px);line-height:1.1}
+.back .fz{font-size:clamp(46px,10vw,76px)}
+.fe{font-size:clamp(26px,5vw,38px);font-weight:700;line-height:1.2}
+.fp{font-size:24px;color:var(--red);font-weight:600}
+.fe2{font-size:20px}
+.fx{font-size:20px;color:var(--mut)}
+.tag{position:absolute;top:14px;left:18px;font-size:14px;color:var(--red);font-weight:700}
+.hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"prev again say know next";gap:8px}
+.bar button{min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+#fc-prev{grid-area:prev}#fc-next{grid-area:next}#fc-say{grid-area:say}
+#fc-again{grid-area:again;color:var(--red);border-color:var(--red)}
+#fc-know{grid-area:know;color:var(--ok);border-color:var(--ok)}
+.count{color:var(--mut);font-size:15px;margin:0}
+@media(max-width:600px){.bar{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"again know" "prev next" "say say"}}
+</style>
+<h2 class="zh">字卡 <span class="en" style="font-family:Figtree,sans-serif;font-size:.5em;color:var(--mut);font-weight:600">Flashcards</span></h2>
+<div class="decks" id="decks" aria-label="Decks"></div>
+<div class="fopts">
+<label><input type="checkbox" id="fc-en"> English first</label>
+<label><input type="checkbox" id="fc-only"> Only cards marked “study again”</label>
+<button class="ghost" id="fc-shuffle">Shuffle</button>
+</div>
+<div class="card" id="fc-card" tabindex="0" role="button" aria-label="Flashcard, press to flip"><div class="inner"><div class="face front" id="fc-front"></div><div class="face back" id="fc-back"></div></div></div>
+<div class="bar">
+<button id="fc-prev">← Prev</button><button id="fc-again">Study again</button><button id="fc-say">▶ Hear it</button><button id="fc-know">Got it</button><button id="fc-next">Next →</button>
+</div>
+<p class="count" id="fc-count"></p>
+</div></section>
+
+<section id="v-drills" class="view band" hidden><div class="wrap dr">
+<style>
+.dr{display:grid;gap:18px}
+.dr>h2{font-size:clamp(32px,4.4vw,44px)}
+.dr>p{margin:0;color:var(--mut);max-width:66ch}
+.drgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media(max-width:860px){.drgrid{grid-template-columns:1fr}}
+.tally{margin-left:auto;font-size:15px;color:var(--mut);font-weight:600;white-space:nowrap}
+.dp{font-size:21px;line-height:1.8;margin:0 0 10px;background:var(--card);border-radius:10px;padding:12px 14px}
+.nx{margin-top:14px}
+.nx[hidden]{display:none}
+.scene{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#eef2f5;border:2px solid var(--ink);border-radius:14px;padding:12px 8px 10px;color:#1b1a19;margin-bottom:6px}
+@media(max-width:560px){.scene{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fig{background:none;border:2px solid transparent;border-radius:12px;padding:4px 2px;display:grid;justify-items:center;align-content:start;gap:4px;color:#1b1a19}
+button.fig:hover{background:#fff}
+.fig svg{width:100%;max-width:118px;height:auto;display:block}
+.fig .lab{width:30px;height:30px;border-radius:50%;border:2px solid #c62a2f;color:#c62a2f;display:grid;place-items:center;font-weight:800;font-size:14px;font-family:Figtree,sans-serif}
+.fig .cap{font-size:13px;line-height:1.3;text-align:center}
+.fig .cap[hidden]{display:none}
+.fig.right{border-color:#11804a;background:#e1f3e8}
+.fig.right .lab{background:#11804a;border-color:#11804a;color:#fff}
+.fig.wrong{border-color:#c62a2f;background:#fbe3e2}
+</style>
+<h2 class="zh">練習 <span style="font-family:Figtree,sans-serif;font-size:.5em;color:var(--mut);font-weight:600">Drills</span></h2>
+<p>Vocabulary practice plus three exam question types, with a new question every time. The people, orders and menu are made up for practice, and every answer explains itself.</p>
+<style>
+.vctl{display:grid;gap:10px;margin-bottom:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;font-size:15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--redbg);border-color:var(--redbg);color:#fff}
+.chkrow{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--redbg)}
+.vprompt{display:grid;place-items:center;min-height:140px;background:var(--card);border-radius:12px;margin-bottom:12px;padding:14px;text-align:center}
+.vbig2{font-size:clamp(54px,12vw,86px);line-height:1.1}
+.en2{font-size:clamp(24px,4.5vw,34px);font-weight:700;line-height:1.2}
+.vz{font-size:24px}
+.big-play{font-size:18px;padding:12px 26px;min-height:54px}
+.vans{margin-top:10px}
+.vans[hidden]{display:none}
+.vans .w{background:var(--card);border-radius:10px;border:0;padding:10px 12px}
+</style>
+<div class="box"><h3 class="dh">Vocab recognition <span class="tally" id="vr-tally"></span></h3>
+<div class="vctl">
+<div class="decks" id="vr-decks" aria-label="Topic"></div>
+<div class="seg" role="group" aria-label="Question style"><button data-m="zh" aria-pressed="true"><span class="zh">字</span> → English</button><button data-m="en" aria-pressed="false">English → <span class="zh">字</span></button><button data-m="ear" aria-pressed="false">Listen → <span class="zh">字</span></button></div>
+<div class="chkrow"><label class="chk"><input type="checkbox" id="vr-only"> Only words I missed</label><span class="note" style="margin:0" id="vr-miss"></span></div>
+</div>
+<div id="vr-q" class="mix"></div>
+<p class="note">Wrong choices come from the same word group, so they’re close. Words you miss also go into your flashcards’ “study again” pile. On a keyboard, 1–4 answers and Enter goes on.</p>
+</div>
+<div class="box"><h3 class="dh">Who is it? <span class="tally" id="wh-tally"></span></h3><div id="wh" class="mix"></div></div>
+<div class="box"><h3 class="dh">Menu math <span class="tally" id="mm-tally"></span></h3>
+<div class="drgrid"><div id="mm-menu"></div><div id="mm" class="mix"></div></div></div>
+<div class="box"><h3 class="dh">Odd one out <span class="tally" id="od-tally"></span></h3><div id="od" class="mix"></div></div>
+</div></section>
+
+<section id="v-test" class="view band" hidden><div class="wrap tst">
+<style>
+.tst{display:grid;gap:18px;max-width:900px}
+.thead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.thead h2{font-size:clamp(32px,4.4vw,44px)}
+.thead p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.primary{background:var(--redbg);color:#fff;border:0;border-radius:12px;padding:10px 22px;min-height:48px;font-weight:800;font-size:16px}
+.primary:disabled{opacity:.6;cursor:default}
+.prog{font-size:15px;color:var(--mut);white-space:nowrap}
+.score{border:2px solid var(--red);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 30px;align-items:center}
+.score[hidden]{display:none}
+.big{font-size:clamp(52px,10vw,76px);font-weight:800;line-height:1;color:var(--red);white-space:nowrap}
+.big small{font-size:.32em;color:var(--mut);font-weight:600}
+.parts{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
+.meter{height:10px;border-radius:5px;background:var(--tint);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.pr b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.missed{grid-column:1/-1;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.missed button{border:1.5px solid var(--red);color:var(--red);background:none;border-radius:999px;min-width:44px;min-height:40px;font-weight:700}
+@media(max-width:600px){.score{grid-template-columns:1fr}}
+.part{display:grid}
+.part>h3{font-size:22px;padding:16px 0 8px;border-bottom:2px solid var(--red);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.part>h3 span{font-size:15px;color:var(--mut);font-weight:600}
+.q{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qn{font-weight:800;color:var(--red);font-size:18px;text-align:right;font-variant-numeric:tabular-nums;padding-top:2px}
+.qp{margin:0 0 8px;font-size:18px}
+.q.skip .qp::after{content:" (no answer)";color:var(--red);font-size:14px;font-family:Figtree,sans-serif}
+.opts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+@media(max-width:600px){.opts2{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:none;border:1.5px solid transparent;border-radius:10px;padding:6px 8px;min-height:46px;font-size:17px;line-height:1.3}
+.opt:hover{background:var(--tint)}
+.bub{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--red);font-family:Figtree,sans-serif}
+.opt.on .bub{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.right{border-color:var(--ok)}
+.opt.right .bub{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--red)}
+.opt.wrong .ot{text-decoration:line-through}
+.ex{margin:8px 0 0;font-size:16px;background:var(--tint);border-radius:8px;padding:8px 12px}
+.ex[hidden]{display:none}
+.aud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.aud details{font-size:15px;flex-basis:100%}
+.aud summary{cursor:pointer;color:var(--mut);min-height:36px;display:flex;align-items:center}
+.aud details .zh{font-size:20px}
+.pas{background:var(--tint);border-radius:14px;padding:16px 18px;margin:12px 0 4px}
+.pas h4{margin:0 0 8px;font-size:23px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pas p{margin:0;font-size:21px;line-height:1.8}
+.pas .gl{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+.vs{font-size:15px;color:var(--mut);margin:10px 0 0}
+</style>
+<div class="thead">
+<div><h2 class="zh">模擬考 <span class="en" style="font-family:Figtree,sans-serif;font-size:.5em;color:var(--mut);font-weight:600">Practice scantron</span></h2>
+<p>50 questions, 2 points each, in the same four parts as your exam: odd-one-out in vocabulary, and menu math and a who-is-it picture in reading. Fill in a bubble for each, then grade the sheet to see what you missed and why.</p></div>
+<div class="btns"><span class="prog" id="t-prog"></span><button class="ghost" id="t-clear">Clear sheet</button><button class="primary" id="t-grade">Grade my sheet</button></div>
+</div>
+<div class="score" id="t-score" hidden><div class="big" id="t-big"></div><div class="parts" id="t-parts"></div><p class="missed" id="t-miss"></p></div>
+<div id="t-body" class="mix"></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rows=s=>s.trim().split('\n').map(l=>l.trim().split('|'));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const T={
+food:{g:[
+['Dishes 菜',`餃子|jiǎozi|dumplings
+素餃子|sù jiǎozi|vegetable dumplings
+包子|bāozi|stuffed steamed bun
+春捲|chūnjuǎn|spring roll
+炒飯|chǎofàn|fried rice
+炒麵|chǎomiàn|fried noodles
+牛肉麵|niúròu miàn|beef noodle soup
+酸辣湯|suānlà tāng|hot-and-sour soup
+宮保雞丁|gōngbǎo jīdīng|Kung Pao chicken
+糖醋魚|tángcù yú|sweet-and-sour fish
+家常豆腐|jiācháng dòufu|home-style tofu
+麻婆豆腐|mápó dòufu|mapo tofu
+北京烤鴨|Běijīng kǎoyā|Peking duck
+小籠包|xiǎolóngbāo|soup dumplings
+米飯|mǐfàn|cooked rice (also 白飯)
+青菜|qīngcài|green vegetables`],
+['Ingredients 材料',`牛肉|niúròu|beef
+豬肉|zhūròu|pork
+雞肉|jīròu|chicken
+魚|yú|fish
+蝦|xiā|shrimp
+豆腐|dòufu|tofu
+雞蛋|jīdàn|egg`],
+['Tastes 味道',`酸|suān|sour
+甜|tián|sweet
+苦|kǔ|bitter
+辣|là|spicy
+鹹|xián|salty
+好吃|hǎochī|delicious
+油|yóu|oily, greasy`],
+['At the restaurant',`餐廳|cāntīng|restaurant (also 飯館)
+菜單|càidān|menu
+服務員|fúwùyuán|waiter, server
+點菜|diǎn cài|to order food
+筷子|kuàizi|chopsticks
+餓|è|hungry
+飽|bǎo|full
+渴|kě|thirsty
+結帳|jiézhàng|to pay the bill (also 買單)`]]},
+breakfast:{g:[
+['Breakfast food 早點',`早飯|zǎofàn|breakfast (also 早餐 zǎocān)
+豆漿|dòujiāng|soy milk
+油條|yóutiáo|fried dough stick
+燒餅|shāobing|sesame flatbread
+饅頭|mántou|plain steamed bun
+蛋餅|dànbǐng|egg crepe
+稀飯|xīfàn|rice porridge (also 粥 zhōu)
+荷包蛋|hébāodàn|fried egg
+麵包|miànbāo|bread
+三明治|sānmíngzhì|sandwich`],
+['Drinks 飲料',`牛奶|niúnǎi|milk
+果汁|guǒzhī|juice
+咖啡|kāfēi|coffee
+紅茶|hóngchá|black tea
+熱|rè|hot
+冰|bīng|iced, cold`],
+['Ordering words',`早餐店|zǎocān diàn|breakfast shop
+老闆|lǎobǎn|shop owner, boss
+點|diǎn|to order
+內用|nèiyòng|for here (eat in)
+外帶|wàidài|to go (takeout)
+別的|bié de|something else
+就這些|jiù zhèxiē|that’s all
+中式|zhōngshì|Chinese-style
+西式|xīshì|Western-style`]]},
+shop:{g:[
+['Places and people',`商店|shāngdiàn|store
+百貨公司|bǎihuò gōngsī|department store
+超市|chāoshì|supermarket
+夜市|yèshì|night market
+書店|shūdiàn|bookstore
+售貨員|shòuhuòyuán|salesclerk
+客人|kèrén|customer, guest`],
+['Money 錢',`塊|kuài|dollar (spoken; written 元)
+毛|máo|ten cents (spoken; written 角)
+分|fēn|cent
+一共|yígòng|altogether
+多少錢|duōshǎo qián|how much?
+貴|guì|expensive
+便宜|piányi|cheap`],
+['Actions',`買|mǎi|to buy
+賣|mài|to sell
+付錢|fù qián|to pay
+找錢|zhǎo qián|to give change
+刷卡|shuā kǎ|to pay by card
+現金|xiànjīn|cash
+打折|dǎ zhé|to give a discount
+換|huàn|to exchange
+退|tuì|to return (an item)`],
+['Things to buy',`東西|dōngxi|things, stuff
+書|shū|book
+本子|běnzi|notebook
+筆|bǐ|pen
+書包|shūbāo|backpack
+雨傘|yǔsǎn|umbrella
+手機|shǒujī|cell phone
+電腦|diànnǎo|computer
+杯子|bēizi|cup, mug
+禮物|lǐwù|gift
+蘋果|píngguǒ|apple`]]},
+clothes:{g:[
+['Clothes 衣服',`衣服|yīfu|clothes
+襯衫|chènshān|shirt (button-up)
+T恤|T-xù|T-shirt
+毛衣|máoyī|sweater
+外套|wàitào|jacket
+大衣|dàyī|overcoat
+褲子|kùzi|pants
+牛仔褲|niúzǎikù|jeans
+短褲|duǎnkù|shorts
+裙子|qúnzi|skirt
+洋裝|yángzhuāng|dress
+西裝|xīzhuāng|suit
+制服|zhìfú|uniform`],
+['Shoes and accessories',`鞋子|xiézi|shoes
+運動鞋|yùndòngxié|sneakers
+靴子|xuēzi|boots
+襪子|wàzi|socks
+帽子|màozi|hat
+圍巾|wéijīn|scarf
+手套|shǒutào|gloves
+眼鏡|yǎnjìng|glasses
+手錶|shǒubiǎo|watch
+領帶|lǐngdài|necktie
+口罩|kǒuzhào|face mask`],
+['Describing',`顏色|yánsè|color
+號|hào|size: 大號 L, 中號 M, 小號 S
+大小|dàxiǎo|size (big or small)
+長短|chángduǎn|length
+合適|héshì|to fit; suitable
+舒服|shūfu|comfortable
+好看|hǎokàn|good-looking
+漂亮|piàoliang|pretty
+試衣間|shìyījiān|fitting room`],
+['Verbs 動詞',`穿|chuān|to wear (clothes, shoes)
+戴|dài|to wear (accessories)
+試|shì|to try (on)
+脫|tuō|to take off
+打領帶|dǎ lǐngdài|to wear a tie
+洗|xǐ|to wash`]]},
+home:{g:[
+['Rooms 房間',`房子|fángzi|house
+公寓|gōngyù|apartment
+房間|fángjiān|room
+臥室|wòshì|bedroom
+客廳|kètīng|living room
+飯廳|fàntīng|dining room
+廚房|chúfáng|kitchen
+浴室|yùshì|bathroom
+洗手間|xǐshǒujiān|restroom (also 廁所)
+書房|shūfáng|study
+車庫|chēkù|garage
+院子|yuànzi|yard
+走廊|zǒuláng|hallway
+樓上|lóushàng|upstairs
+樓下|lóuxià|downstairs`],
+['Furniture 家具',`床|chuáng|bed
+桌子|zhuōzi|table
+書桌|shūzhuō|desk
+椅子|yǐzi|chair
+沙發|shāfā|sofa
+電視|diànshì|TV
+書架|shūjià|bookshelf
+衣櫃|yīguì|closet, wardrobe
+冰箱|bīngxiāng|refrigerator
+燈|dēng|lamp, light
+窗戶|chuānghu|window
+門|mén|door`],
+['Location words 方位詞',`上面|shàngmian|on top of, above
+下面|xiàmian|under, below
+前面|qiánmian|in front of
+後面|hòumian|behind
+左邊|zuǒbian|left side
+右邊|yòubian|right side
+裡面|lǐmian|inside
+外面|wàimian|outside
+旁邊|pángbiān|next to
+中間|zhōngjiān|between, middle
+對面|duìmiàn|across from
+附近|fùjìn|nearby`],
+['Giving directions',`往|wǎng|toward
+一直走|yìzhí zǒu|go straight
+往左轉|wǎng zuǒ zhuǎn|turn left
+往右轉|wǎng yòu zhuǎn|turn right
+路口|lùkǒu|intersection
+過馬路|guò mǎlù|cross the street
+離|lí|from (distance)
+遠|yuǎn|far
+近|jìn|near
+東南西北|dōng nán xī běi|east, south, west, north`]]}
+};
+
+const COLORS=rows(`紅色|hóngsè|red|#d62828
+橘色|júsè|orange (also 橙色)|#f77f00
+黃色|huángsè|yellow|#fcc419
+綠色|lǜsè|green|#2a9d4b
+藍色|lánsè|blue|#1d4ed8
+紫色|zǐsè|purple|#7b2cbf
+粉紅色|fěnhóngsè|pink|#f7a1c4
+咖啡色|kāfēisè|brown (also 棕色)|#7b4a2a
+黑色|hēisè|black|#111111
+白色|báisè|white|#ffffff
+灰色|huīsè|gray|#8d8d8d
+金色|jīnsè|gold|#d4a72c
+銀色|yínsè|silver|#c0c4c8
+深藍色|shēnlánsè|navy, dark blue|#1b2a4e
+淺綠色|qiǎnlǜsè|light green|#a7e3b5`);
+
+const MW=[
+['Things',`個|gè|general: people, apples, buns, backpacks|一個人・一個蘋果・一個書包
+本|běn|bound things: books, notebooks|一本書・一本本子
+枝|zhī|pens, pencils (also 支)|一枝筆
+張|zhāng|flat things: paper, tables, beds, tickets, maps|一張紙・一張床・一張地圖
+件|jiàn|tops and coats; also matters|一件襯衫・一件外套・一件事
+條|tiáo|long, narrow things: pants, skirts, scarves, fish, roads|一條褲子・一條裙子・一條魚
+雙|shuāng|pairs: shoes, socks, chopsticks|一雙鞋・一雙襪子・一雙筷子
+頂|dǐng|hats|一頂帽子
+副|fù|glasses (gloves: 副 or 雙)|一副眼鏡
+把|bǎ|things with a handle: umbrellas, chairs, keys|一把雨傘・一把椅子
+隻|zhī|animals; one of a pair|一隻貓・一隻手
+台|tái|machines: computers, TVs|一台電腦・一台電視
+套|tào|sets, suits|一套西裝`],
+['Food and drink',`杯|bēi|a cup or glass of|一杯豆漿・一杯茶
+碗|wǎn|a bowl of|一碗稀飯・一碗牛肉麵
+盤|pán|a plate of|一盤餃子・一盤炒飯
+瓶|píng|a bottle of|一瓶果汁・一瓶水
+份|fèn|an order, a portion|一份蛋餅
+根|gēn|stick-shaped things|一根油條
+片|piàn|a slice|一片麵包
+塊|kuài|a piece; also dollars|一塊蛋糕・三塊錢
+斤|jīn|catty, a unit of weight for produce|一斤蘋果`],
+['Home and people',`間|jiān|rooms|一間臥室・兩間浴室
+棟|dòng|buildings|一棟房子・一棟公寓
+盞|zhǎn|lamps|一盞燈
+口|kǒu|counting a household|我家有四口人
+位|wèi|people (polite)|三位客人`]];
+
+const DLG={
+food:[
+['服務員','請問，幾位？','Qǐngwèn, jǐ wèi?','How many people?'],
+['客人','兩位。','Liǎng wèi.','Two.'],
+['服務員','這是菜單。你們要點什麼？','Zhè shì càidān. Nǐmen yào diǎn shénme?','Here’s the menu. What would you like to order?'],
+['客人','我們要一盤餃子、一個家常豆腐，還要一碗酸辣湯。','Wǒmen yào yì pán jiǎozi, yí ge jiācháng dòufu, hái yào yì wǎn suānlà tāng.','A plate of dumplings, a home-style tofu, and a bowl of hot-and-sour soup.'],
+['服務員','要不要米飯？','Yào bu yào mǐfàn?','Would you like rice?'],
+['客人','要兩碗。酸辣湯不要太辣。','Yào liǎng wǎn. Suānlà tāng búyào tài là.','Two bowls. Please don’t make the soup too spicy.'],
+['服務員','要喝什麼？','Yào hē shénme?','Anything to drink?'],
+['客人','一杯冰紅茶。','Yì bēi bīng hóngchá.','An iced black tea.']],
+breakfast:[
+['老闆','歡迎光臨！請問，你要點什麼？','Huānyíng guānglín! Qǐngwèn, nǐ yào diǎn shénme?','Welcome! What would you like?'],
+['客人','我要一杯豆漿、兩根油條。','Wǒ yào yì bēi dòujiāng, liǎng gēn yóutiáo.','A cup of soy milk and two fried dough sticks.'],
+['老闆','豆漿要熱的還是冰的？','Dòujiāng yào rè de háishi bīng de?','Hot or iced soy milk?'],
+['客人','熱的，不要太甜。','Rè de, búyào tài tián.','Hot, not too sweet.'],
+['老闆','內用還是外帶？','Nèiyòng háishi wàidài?','For here or to go?'],
+['客人','外帶。','Wàidài.','To go.'],
+['老闆','還要別的嗎？','Hái yào bié de ma?','Anything else?'],
+['客人','再來一個燒餅。一共多少錢？','Zài lái yí ge shāobing. Yígòng duōshǎo qián?','One sesame flatbread too. How much altogether?'],
+['老闆','一共六十五塊。','Yígòng liùshíwǔ kuài.','65 altogether.'],
+['客人','給你一百塊。','Gěi nǐ yìbǎi kuài.','Here’s 100.'],
+['老闆','找你三十五塊。謝謝，慢走！','Zhǎo nǐ sānshíwǔ kuài. Xièxie, màn zǒu!','Here’s 35 change. Thanks, take care!']],
+shop:[
+['客人','老闆，蘋果怎麼賣？','Lǎobǎn, píngguǒ zěnme mài?','How much are the apples?'],
+['老闆','一斤四十塊。','Yì jīn sìshí kuài.','40 a catty.'],
+['客人','太貴了！便宜一點兒吧。','Tài guì le! Piányi yìdiǎnr ba.','Too expensive! Make it a little cheaper.'],
+['老闆','好吧，三十五塊。你要幾斤？','Hǎo ba, sānshíwǔ kuài. Nǐ yào jǐ jīn?','OK, 35. How many catties?'],
+['客人','兩斤。一共七十塊，對嗎？','Liǎng jīn. Yígòng qīshí kuài, duì ma?','Two. That’s 70 altogether, right?'],
+['老闆','對。可以付現金，也可以刷卡。','Duì. Kěyǐ fù xiànjīn, yě kěyǐ shuā kǎ.','Right. Cash or card is fine.']],
+clothes:[
+['售貨員','歡迎光臨！你要買什麼？','Huānyíng guānglín! Nǐ yào mǎi shénme?','Welcome! What would you like to buy?'],
+['客人','我想買一件襯衫。','Wǒ xiǎng mǎi yí jiàn chènshān.','I’d like to buy a shirt.'],
+['售貨員','你要什麼顏色的？','Nǐ yào shénme yánsè de?','What color would you like?'],
+['客人','藍色的。我可以試試嗎？','Lánsè de. Wǒ kěyǐ shìshi ma?','Blue. Can I try it on?'],
+['售貨員','當然可以。試衣間在那兒。','Dāngrán kěyǐ. Shìyījiān zài nàr.','Of course. The fitting room is over there.'],
+['客人','這件有一點兒大，有沒有小一點兒的？','Zhè jiàn yǒu yìdiǎnr dà, yǒu méiyǒu xiǎo yìdiǎnr de?','This one’s a bit big. Do you have a smaller one?'],
+['售貨員','有，這件是中號的。','Yǒu, zhè jiàn shì zhōnghào de.','Yes, this one is a medium.'],
+['客人','這件很合適。多少錢？','Zhè jiàn hěn héshì. Duōshǎo qián?','This one fits. How much is it?'],
+['售貨員','八百塊。今天打九折，七百二十塊。','Bābǎi kuài. Jīntiān dǎ jiǔ zhé, qībǎi èrshí kuài.','800. It’s 10% off today, so 720.'],
+['客人','可以刷卡嗎？','Kěyǐ shuā kǎ ma?','Can I pay by card?'],
+['售貨員','可以。','Kěyǐ.','Yes, you can.']]
+};
+
+const QA=[
+['你早上幾點吃早飯？','我七點吃早飯。','What time do you eat breakfast? At seven.'],
+['你早飯常常吃什麼？','我常常吃麵包、雞蛋什麼的。','What do you usually eat? Bread, eggs, that kind of thing.'],
+['你早飯喝什麼？','我喝一杯熱牛奶。','What do you drink? A cup of hot milk.'],
+['你在哪兒吃早飯？','我在學校附近的早餐店吃。','Where do you eat? At the breakfast shop near school.'],
+['你今天吃早飯了嗎？','還沒吃。我好餓！','Have you had breakfast today? Not yet. I’m starving!'],
+['你喜歡中式早餐還是西式早餐？','我喜歡中式的，像豆漿、油條。','Chinese or Western breakfast? Chinese, like soy milk and 油條.']];
+
+const SP=[
+['A 還是 B？','你要熱的還是冰的？','Hot or iced? 還是 is “or” in a question. In statements: 茶或者咖啡都可以。'],
+['先 V₁，再 V₂','我先刷牙，再吃早飯。','First I brush my teeth, then I eat breakfast.'],
+['又 adj 又 adj','這件毛衣又便宜又好看。','This sweater is both cheap and good-looking.'],
+['A 比 B adj (一點兒 / 多了)','這雙鞋比那雙貴一點兒。','These shoes are a bit pricier than those. Never 比…很貴.'],
+['A 沒有 B (那麼) adj','襯衫沒有毛衣那麼貴。','The shirt isn’t as expensive as the sweater.'],
+['A 跟 B 一樣 (adj)','我的外套跟你的一樣。','My jacket is the same as yours.'],
+['有一點兒 + adj','這件有一點兒大。','This one is a little too big. A complaint; 有一點兒 goes before.'],
+['adj + 一點兒','有沒有小一點兒的？','Do you have a slightly smaller one? Comparing; 一點兒 goes after.'],
+['太 adj 了','太貴了！','Too expensive!'],
+['adj / color + 的','我要紅的。','I want the red one.'],
+['V 了 / 沒 V','我買了一件外套。我沒買鞋。','I bought a jacket. I didn’t buy shoes.'],
+['V + 著','她穿著一條藍色的裙子。','She’s wearing a blue skirt (an ongoing state).'],
+['V V / V V 看','我可以試試嗎？你嚐嚐看！','Can I try it on? Have a taste!'],
+['… 什麼的','我早上吃麵包、雞蛋什麼的。','…and so on, etc.'],
+['除了 A 以外，還 B','除了豆漿以外，我還要一個燒餅。','Besides soy milk, I also want a sesame flatbread.'],
+['雖然 …，但是 …','雖然很貴，但是很舒服。','Although it’s expensive, it’s comfortable.'],
+['給 + person + thing','給我一杯豆漿。找你五塊。','Give me a cup of soy milk. Here’s 5 in change.'],
+['thing + 怎麼賣？','蘋果怎麼賣？','How much are the apples (per unit)?'],
+['Place + 有 + thing','客廳裡有一張沙發。','There is a sofa in the living room.'],
+['Thing + 在 + place','沙發在電視的對面。','The sofa is across from the TV.'],
+['Place + 是 + thing','書桌右邊是一個書架。','To the right of the desk is a bookshelf.'],
+['A 離 B 很近 / 很遠','我家離學校很近。','My home is close to school.'],
+['從 A 往 + direction + V','從這兒往前走，到路口往右轉。','From here go forward and turn right at the intersection.']];
+
+const PAS={
+A:{t:'小美的星期六',x:'星期六早上，小美跟媽媽去家附近的早餐店吃早餐。小美點了一份蛋餅和一杯冰豆漿，媽媽要了一碗稀飯和兩個包子。吃完早餐以後，她們去百貨公司買衣服。小美很喜歡一件藍色的毛衣，可是那件有一點兒大，所以她換了一件小號的。那件毛衣本來五百塊，今天打八折。媽媽給了售貨員五百塊，售貨員找了她一百塊。',g:'本來 běnlái: originally · 小號 xiǎohào: size small · 以後 yǐhòu: after'},
+B:{t:'我的家',x:'我家住在學校附近的一棟公寓，在三樓。我家有三間臥室、兩間浴室、一個客廳和一個廚房。客廳在中間，客廳的左邊是廚房，右邊是我的臥室。我的臥室不大，可是很舒服。床在窗戶旁邊，書桌在床的對面，書桌上有一台電腦。我家離學校很近，從我家往前一直走，到第二個路口往左轉，就到了。',g:'住 zhù: to live · 路口 lùkǒu: intersection · 就到了 jiù dào le: and you’re there'},
+M1:{menu:true,t:'午飯',x:'今天中午，我跟哥哥去王家小吃店吃飯。我點了一碗牛肉麵，哥哥點了一盤炒飯和一碗酸辣湯。我們都很渴，所以又要了兩杯紅茶。',g:'Use the menu above. 渴 kě: thirsty · 又 yòu: also, in addition'},
+M2:{menu:true,t:'早飯',x:'星期六早上，我們三個人去吃早餐。我們各要了一杯豆漿。我還要了兩根油條，媽媽要了一份蛋餅，爸爸要了一個燒餅。後來爸爸說他還很餓，又要了一個包子。',g:'Use the menu above. 各 gè: each · 後來 hòulái: later'}};
+
+PAS.W1={who:true,t:'他們穿什麼？',g:'穿著 chuānzhe: wearing (clothes) · 戴著 dàizhe: wearing (accessories) · 同學 tóngxué: classmate',ppl:[
+{top:{t:'T恤',c:'白色'},bottom:{t:'短褲',c:'藍色'},shoes:{t:'運動鞋',c:'白色'},hat:'紅色',glasses:false,scarf:null,hair:{s:'short',c:'#222222'},skin:'#f2c9a0'},
+{top:{t:'毛衣',c:'紅色'},bottom:{t:'裙子',c:'黑色'},shoes:{t:'靴子',c:'黑色'},hat:null,glasses:true,scarf:null,hair:{s:'long',c:'#4a2f1d'},skin:'#d9a679'},
+{top:{t:'毛衣',c:'紅色'},bottom:{t:'褲子',c:'黑色'},shoes:{t:'運動鞋',c:'白色'},hat:null,glasses:true,scarf:null,hair:{s:'short',c:'#222222'},skin:'#a8754f'},
+{top:{t:'外套',c:'黃色'},bottom:{t:'裙子',c:'黑色'},shoes:{t:'靴子',c:'黑色'},hat:null,glasses:true,scarf:'灰色',hair:{s:'pony',c:'#7a4b2a'},skin:'#f7d8be'},
+{top:{t:'襯衫',c:'藍色'},bottom:{t:'褲子',c:'黑色'},shoes:{t:'鞋子',c:'咖啡色'},hat:'紅色',glasses:false,scarf:null,hair:{s:'short',c:'#4a2f1d'},skin:'#d9a679'}]};
+
+/* people pictures */
+const CC={'紅色':'#d62828','橘色':'#f08c00','黃色':'#fcc419','綠色':'#2a9d4b','藍色':'#1d4ed8','紫色':'#7b2cbf','粉紅色':'#f4a3c4','咖啡色':'#7b4a2a','黑色':'#2a2a2a','白色':'#ffffff','灰色':'#9a9a9a'};
+const CN=Object.keys(CC);
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)+(n>>8&255)+(n&255))/3};
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16),c=v=>Math.max(0,Math.min(255,Math.round(v*f)));return'#'+((1<<24)|(c(n>>16)<<16)|(c(n>>8&255)<<8)|c(n&255)).toString(16).slice(1)};
+const dk=h=>lum(h)<70?shade(h,2.2):shade(h,.75);
+const capOf=p=>[p.dress?`${p.dress.c}洋裝`:`${p.top.c}${p.top.t}`,p.dress?'':`${p.bottom.c}${p.bottom.t}`,`${p.shoes.c}${p.shoes.t}`,p.hat?`${p.hat}帽子`:'',p.glasses?'眼鏡':'',p.scarf?`${p.scarf}圍巾`:''].filter(Boolean).join('・');
+function fig(p){
+const S=' stroke="#2b2b2b" stroke-width="1.2" stroke-linejoin="round"',k=p.skin,P=(d,f)=>`<path d="${d}" fill="${f}"${S}/>`;
+let s='';
+if(p.hair.s==='long')s+=P('M33 30 Q33 14 50 14 Q67 14 67 30 L69 66 Q50 72 31 66 Z',p.hair.c);
+if(p.hair.s==='pony')s+=P('M60 34 Q72 34 70 52 Q68 62 63 58 Q66 48 60 42 Z',p.hair.c);
+s+=P('M37 104 H47 V188 H37 Z',k)+P('M53 104 H63 V188 H53 Z',k);
+if(!p.dress){const c=CC[p.bottom.c],t=p.bottom.t;s+=t==='褲子'?P('M33 104 H67 L65 186 H52 L50 122 L48 186 H35 Z',c):t==='短褲'?P('M33 104 H67 L67 138 H52 L50 124 L48 138 H33 Z',c):P('M34 104 H66 L73 146 H27 Z',c)}
+const sc=CC[p.shoes.c];
+if(p.shoes.t==='靴子')s+=P('M36 158 H48 V194 H31 Q31 187 36 185 Z',sc)+P('M52 158 H64 V185 Q69 187 69 194 H52 Z',sc);
+else if(p.shoes.t==='運動鞋')s+=P('M29 194 Q29 183 38 183 H48 V194 Z',sc)+P('M52 183 H62 Q71 183 71 194 H52 Z',sc)+P('M29 190 H48 V194 H29 Z','#ffffff')+P('M52 190 H71 V194 H52 Z','#ffffff');
+else s+=P('M32 194 Q32 187 39 187 H48 V194 Z',sc)+P('M52 187 H61 Q68 187 68 194 H52 Z',sc);
+const top=p.dress?{t:'洋裝',c:p.dress.c}:p.top,c=CC[top.c],d=dk(c),lng=['襯衫','毛衣','外套'].includes(top.t);
+s+=P('M33 54 L40 60 L31 103 L22 100 Z',k)+P('M67 54 L60 60 L69 103 L78 100 Z',k)+`<circle cx="26.5" cy="103" r="5" fill="${k}"${S}/><circle cx="73.5" cy="103" r="5" fill="${k}"${S}/>`;
+s+=lng?P('M33 54 L40 60 L32.5 97 L23.5 94 Z',c)+P('M67 54 L60 60 L67.5 97 L76.5 94 Z',c):P('M33 54 L40 60 L37 75 L28 72 Z',c)+P('M67 54 L60 60 L63 75 L72 72 Z',c);
+if(top.t==='毛衣')s+=P('M24.6 89 L33.6 92 L32.5 97 L23.5 94 Z',d)+P('M75.4 89 L66.4 92 L67.5 97 L76.5 94 Z',d);
+s+=`<rect x="45" y="42" width="10" height="12" fill="${k}"${S}/>`;
+s+=P(top.t==='外套'?'M33 54 Q50 47 67 54 L69 114 H31 Z':top.t==='洋裝'?'M33 54 Q50 47 67 54 L66 98 L74 146 H26 L34 98 Z':'M33 54 Q50 47 67 54 L68 108 H32 Z',c);
+if(top.t==='T恤'||top.t==='洋裝')s+=P('M44 51 Q50 59 56 51 Z',k);
+if(top.t==='洋裝')s+=`<path d="M34 98 H66" stroke="${d}" stroke-width="3"/>`;
+if(top.t==='襯衫')s+=P('M43 50 L50 58 L44 61 Z',d)+P('M57 50 L50 58 L56 61 Z',d)+`<path d="M50 58 V107" stroke="${d}" stroke-width="1.5"/>`+[67,79,91].map(y=>`<circle cx="50" cy="${y}" r="1.7" fill="${d}"/>`).join('');
+if(top.t==='毛衣')s+=`<path d="M43 51 Q50 58 57 51" fill="none" stroke="${d}" stroke-width="3.5"/>`+P('M32.3 99 H67.7 L68 108 H32 Z',d)+[36,40,44,48,52,56,60,64].map(x=>`<path d="M${x} 100 V107" stroke="${c}" stroke-width="1"/>`).join('');
+if(top.t==='外套')s+=P('M45 52 H55 V113 H45 Z','#ececec')+P('M36 96 H44 V103 H36 Z',d)+P('M56 96 H64 V103 H56 Z',d)+P('M44 51 L50 52 L46 64 Z',d)+P('M56 51 L50 52 L54 64 Z',d);
+if(p.scarf){const f=CC[p.scarf];s+=`<rect x="39" y="45" width="22" height="9" rx="4" fill="${f}"${S}/><rect x="52" y="51" width="7" height="24" rx="2" fill="${f}"${S}/>`}
+s+=`<circle cx="50" cy="32" r="14" fill="${k}"${S}/>`+P('M36 31 Q35 15 50 15 Q65 15 64 31 Q58 22 50 23 Q42 22 36 31 Z',p.hair.c);
+s+=`<circle cx="45" cy="33" r="1.6" fill="#222"/><circle cx="55" cy="33" r="1.6" fill="#222"/><path d="M46 39 Q50 42 54 39" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="round"/>`;
+if(p.glasses)s+=`<circle cx="45" cy="33" r="4.4" fill="none" stroke="#222" stroke-width="1.7"/><circle cx="55" cy="33" r="4.4" fill="none" stroke="#222" stroke-width="1.7"/><path d="M49.4 33 H50.6" stroke="#222" stroke-width="1.7"/>`;
+if(p.hat){const f=CC[p.hat];s+=P('M37 21 Q37 5 50 5 Q63 5 63 21 Z',f)+`<rect x="37.5" y="15" width="25" height="4" fill="${dk(f)}"/><ellipse cx="50" cy="21" rx="21" ry="4" fill="${f}"${S}/>`}
+return`<svg viewBox="0 0 100 198" aria-hidden="true">${s}</svg>`;
+}
+const sceneHTML=(ppl,tap)=>`<div class="scene">${ppl.map((p,i)=>tap?`<button class="fig" data-f="${i}">${fig(p)}<span class="lab">${'ABCDE'[i]}</span><span class="cap zh" hidden>${esc(capOf(p))}</span></button>`:`<div class="fig">${fig(p)}<span class="lab">${'ABCDE'[i]}</span></div>`).join('')}</div>`;
+
+const MENU=[
+['主菜 Main dishes',`牛肉麵|niúròu miàn|碗|150|beef noodle soup
+炒飯|chǎofàn|盤|90|fried rice
+炒麵|chǎomiàn|盤|100|fried noodles
+餃子|jiǎozi|盤|80|dumplings
+小籠包|xiǎolóngbāo|籠|120|soup dumplings
+宮保雞丁|gōngbǎo jīdīng|盤|180|Kung Pao chicken
+糖醋魚|tángcù yú|盤|220|sweet-and-sour fish
+家常豆腐|jiācháng dòufu|盤|130|home-style tofu`],
+['湯和小菜 Soups and sides',`酸辣湯|suānlà tāng|碗|60|hot-and-sour soup
+蛋花湯|dànhuā tāng|碗|50|egg drop soup
+青菜|qīngcài|盤|70|green vegetables
+米飯|mǐfàn|碗|10|rice`],
+['早點 Breakfast',`豆漿|dòujiāng|杯|30|soy milk
+油條|yóutiáo|根|20|fried dough stick
+燒餅|shāobing|個|30|sesame flatbread
+包子|bāozi|個|30|steamed bun
+蛋餅|dànbǐng|份|40|egg crepe`],
+['飲料 Drinks',`紅茶|hóngchá|杯|30|black tea
+果汁|guǒzhī|杯|50|juice
+可樂|kělè|瓶|40|cola
+咖啡|kāfēi|杯|60|coffee`]];
+const MI=[];MENU.forEach(([sec,s],k)=>rows(s).forEach(r=>MI.push({n:r[0],p:r[1],mw:r[2],pr:+r[3],e:r[4],sec:k})));
+const menuHTML=()=>`<div class="menu"><h4 class="zh">王家小吃 菜單</h4><div class="mcols">${MENU.map(([sec],k)=>`<div><h5>${esc(sec)}</h5>${MI.filter(i=>i.sec===k).map(i=>`<button class="mi" data-say="${esc(i.n)}" title="${esc(i.p+' · '+i.e)}"><span class="nm zh">${esc(i.n)}</span><span class="mmw zh">一${esc(i.mw)}</span><span class="dots"></span><span class="mp">${i.pr}</span></button>`).join('')}</div>`).join('')}</div><p class="mnote">Prices in 塊</p></div>`;
+
+const ODDX=[
+[['穿襯衫','穿毛衣','戴帽子','穿外套'],2,'帽子 takes 戴; the rest take 穿.'],
+[['一條褲子','一件襯衫','一條裙子','一條圍巾'],1,'Shirts are counted with 件; the rest with 條.'],
+[['客廳','廚房','沙發','臥室'],2,'沙發 is furniture; the rest are rooms.'],
+[['豆漿','油條','紅茶','果汁'],1,'油條 is food; the rest are drinks.'],
+[['酸','甜','紅色','辣'],2,'紅色 is a color; the rest are tastes.'],
+[['往左轉','一直走','對面','往右轉'],2,'對面 says where something is; the rest tell you how to go.']];
+
+const CATS={
+drink:['a drink (飲料)','drinks','豆漿、紅茶、果汁、牛奶、咖啡、可樂'],
+bfood:['a breakfast food (早點)','breakfast foods','油條、燒餅、饅頭、包子、蛋餅、麵包'],
+taste:['a taste (味道)','tastes','酸、甜、苦、辣、鹹'],
+color:['a color (顏色)','colors','紅色、藍色、黃色、綠色、黑色、白色、紫色'],
+room:['a room (房間)','rooms','客廳、廚房、臥室、浴室、書房、飯廳'],
+furn:['furniture (家具)','furniture','沙發、床、書桌、椅子、書架、衣櫃'],
+chuan:['a 穿 phrase (clothes, shoes)','穿 phrases (clothes, shoes)','穿襯衫、穿毛衣、穿外套、穿褲子、穿裙子、穿鞋、穿襪子'],
+dai:['a 戴 phrase (accessories)','戴 phrases (accessories)','戴帽子、戴眼鏡、戴手錶、戴手套、戴口罩'],
+jian:['counted with 件 (tops)','counted with 件 (tops)','一件襯衫、一件毛衣、一件外套、一件T恤'],
+tiao:['counted with 條 (long things)','counted with 條 (long things)','一條褲子、一條裙子、一條圍巾、一條牛仔褲'],
+shuang:['counted with 雙 (pairs)','counted with 雙 (pairs)','一雙鞋、一雙襪子、一雙筷子、一雙運動鞋'],
+loc:['a location word','location words','上面、下面、旁邊、對面、中間、後面'],
+dir:['a way of giving directions','ways of giving directions','往左轉、往右轉、一直走、過馬路'],
+price:['a way to ask the price','ways to ask the price','多少錢？、怎麼賣？、一共多少錢？、可以便宜一點兒嗎？'],
+dish:['a dish (菜)','dishes (菜)','牛肉麵、炒飯、餃子、酸辣湯、宮保雞丁、糖醋魚'],
+clothes:['clothing (衣服)','clothing (衣服)','襯衫、毛衣、褲子、裙子、外套、襪子']};
+const PAIRS=[['drink','bfood'],['taste','color'],['room','furn'],['chuan','dai'],['jian','tiao'],['tiao','shuang'],['jian','shuang'],['loc','dir'],['price','dir'],['dish','drink'],['clothes','furn'],['room','clothes']];
+
+const Q=[
+{s:'v',q:'「油條」 is a…',o:['steamed bun','fried dough stick','rice porridge','soy milk'],c:1,x:'油條 yóutiáo is the long fried dough stick eaten with 豆漿. Steamed bun = 饅頭 / 包子, porridge = 稀飯.'},
+{s:'v',q:'Which one is NOT a taste?',o:['酸','辣','甜','綠'],c:3,x:'綠 lǜ is green, a color. 酸 sour, 辣 spicy, 甜 sweet.'},
+{s:'v',q:'「打折」 means…',o:['to give a discount','to give change','to pay by card','to try on'],c:0,x:'打折 = discount. Give change = 找錢, pay by card = 刷卡, try on = 試穿.'},
+{s:'v',q:'一＿＿褲子',o:['件','雙','條','頂'],c:2,x:'Pants are long and narrow: 條. 件 is for tops, 雙 for pairs, 頂 for hats.'},
+{s:'v',q:'一＿＿眼鏡',o:['副','把','張','本'],c:0,x:'Glasses take 副 fù. 把 umbrellas and chairs, 張 flat things, 本 books.'},
+{s:'v',q:'「咖啡色」 is…',o:['black','gray','purple','brown'],c:3,x:'咖啡色 = coffee-colored = brown (also 棕色).'},
+{s:'v',q:'天氣很冷，你應該＿＿帽子和手套。',o:['穿','戴','打','換'],c:1,x:'Hats, gloves, glasses, watches and scarves take 戴 dài. 穿 is for clothes, pants, shoes and socks.'},
+{s:'v',q:'「對面」 means…',o:['next to','across from','behind','in the middle'],c:1,x:'對面 duìmiàn = across from. Next to = 旁邊, behind = 後面, middle = 中間.'},
+{s:'v',q:'The clerk asks 「內用還是外帶？」 She wants to know if you…',o:['pay cash or card','want it hot or iced','eat here or take it to go','want a big or small size'],c:2,x:'內用 nèiyòng = eat in. 外帶 wàidài = take out.'},
+{s:'v',q:'一＿＿雨傘',o:['條','個','把','枝'],c:2,x:'Things with a handle take 把: 一把雨傘、一把椅子.'},
+{s:'v',q:'Odd one out: which phrase doesn’t belong?',o:['穿鞋','穿襪子','戴手錶','穿裙子'],c:2,x:'手錶 is worn with 戴. Shoes, socks and skirts are worn with 穿.'},
+{s:'v',q:'Odd one out: which phrase doesn’t belong?',o:['一雙鞋','一雙筷子','一條褲子','一雙襪子'],c:2,x:'Pants are counted with 條. Shoes, chopsticks and socks come in pairs: 雙.'},
+{s:'v',q:'Odd one out: which word doesn’t belong?',o:['書桌','書房','椅子','書架'],c:1,x:'書房 (study) is a room. The other three are furniture. Don’t be fooled by the shared 書.'},
+{s:'v',q:'Odd one out: which word doesn’t belong?',o:['果汁','咖啡','牛奶','饅頭'],c:3,x:'饅頭 is food. The other three are drinks.'},
+{s:'v',q:'Odd one out: which phrase doesn’t belong?',o:['多少錢？','怎麼賣？','一共多少錢？','內用還是外帶？'],c:3,x:'內用還是外帶 asks eat in or take out. The other three ask about the price.'},
+{s:'l',a:'服務員，我要一碗牛肉麵和一杯冰紅茶。',q:'What drink does the customer order?',o:['hot black tea','iced black tea','iced coffee','soy milk'],c:1,x:'冰紅茶 bīng hóngchá = iced black tea.'},
+{s:'l',a:'這件毛衣三百五十塊，今天打八折。',q:'How much is the sweater today?',o:['80 塊','270 塊','280 塊','350 塊'],c:2,x:'打八折 = pay 80%. 350 × 0.8 = 280.'},
+{s:'l',a:'明天我穿白襯衫和黑裙子，還要戴一頂紅色的帽子。',q:'What color is her hat?',o:['white','black','red','blue'],c:2,x:'一頂紅色的帽子 = a red hat. The shirt is white and the skirt is black.'},
+{s:'l',a:'我家的廚房在客廳的後面，浴室在樓上。',q:'Where is the bathroom?',o:['behind the living room','upstairs','downstairs','next to the kitchen'],c:1,x:'浴室在樓上 = the bathroom is upstairs. The KITCHEN is behind the living room.'},
+{s:'l',a:'我每天早上先洗澡，再吃早飯。我常常吃饅頭，喝豆漿。',q:'What does the speaker do BEFORE breakfast?',o:['drinks soy milk','buys steamed buns','takes a shower','goes to school'],c:2,x:'先洗澡，再吃早飯 = first shower, then breakfast.'},
+{s:'l',a:'這雙鞋太小了，有沒有大一點兒的？',q:'What is the problem?',o:['The shoes are too small.','The shoes are too expensive.','The color is wrong.','The socks are too big.'],c:0,x:'太小了 = too small. 有沒有大一點兒的 = do you have a bigger one?'},
+{s:'l',a:'老闆，蘋果怎麼賣？一斤四十塊。好，我要兩斤。',q:'How much does the customer pay?',o:['40 塊','42 塊','60 塊','80 塊'],c:3,x:'一斤四十塊 × 兩斤 = 80 塊.'},
+{s:'l',a:'一共九十五塊。給你一百塊。找你五塊，謝謝！',q:'How much change does the customer get?',o:['5 塊','9 塊','15 塊','95 塊'],c:0,x:'找你五塊 = here’s 5 in change.'},
+{s:'r',p:'A',q:'What did 小美 drink?',o:['hot soy milk','iced soy milk','iced black tea','milk'],c:1,x:'一杯冰豆漿 = a cup of iced soy milk.'},
+{s:'r',p:'A',q:'What did Mom eat?',o:['an egg crepe and soy milk','two bowls of porridge','a bowl of porridge and two buns','two buns and a fried dough stick'],c:2,x:'媽媽要了一碗稀飯和兩個包子.'},
+{s:'r',p:'A',q:'Why did 小美 exchange the sweater?',o:['It was a little big.','It was the wrong color.','It was too expensive.','It was a little small.'],c:0,x:'有一點兒大，所以她換了一件小號的: a little big, so she exchanged it for a small.'},
+{s:'r',p:'A',q:'How much did the sweater cost after the discount?',o:['80 塊','100 塊','400 塊','500 塊'],c:2,x:'500 × 0.8 = 400. Mom paid 500 and got 100 back.'},
+{s:'r',p:'B',q:'What is to the LEFT of the living room?',o:['my bedroom','the bathroom','the kitchen','the dining room'],c:2,x:'客廳的左邊是廚房. The bedroom is on the right.'},
+{s:'r',p:'B',q:'What is on the desk?',o:['a lamp','a computer','a TV','books'],c:1,x:'書桌上有一台電腦.'},
+{s:'r',p:'B',q:'Where is the desk?',o:['next to the window','across from the bed','in the living room','under the bed'],c:1,x:'書桌在床的對面. The BED is next to the window.'},
+{s:'r',p:'B',q:'How do you get to school?',o:['Go straight, turn left at the 2nd intersection.','Go straight, turn right at the 2nd intersection.','Turn left, then go straight two blocks.','Take the bus two stops.'],c:0,x:'往前一直走，到第二個路口往左轉.'},
+{s:'r',p:'M1',q:'How much did they pay altogether?',o:['300 塊','330 塊','360 塊','390 塊'],c:2,x:'牛肉麵 150 + 炒飯 90 + 酸辣湯 60 + 紅茶 30 × 2 = 360.'},
+{s:'r',p:'M1',q:'How much was the older brother’s food, not counting drinks?',o:['90 塊','150 塊','180 塊','210 塊'],c:1,x:'炒飯 90 + 酸辣湯 60 = 150.'},
+{s:'r',p:'M1',q:'They pay with 五百塊. How much change do they get?',o:['110 塊','140 塊','170 塊','200 塊'],c:1,x:'500 − 360 = 140.'},
+{s:'r',p:'M2',q:'How much did the whole breakfast cost?',o:['170 塊','200 塊','230 塊','260 塊'],c:2,x:'豆漿 30 × 3 (各 = one for each of the 3 people) + 油條 20 × 2 + 蛋餅 40 + 燒餅 30 + 包子 30 = 230. Forgetting 各 gives 170; forgetting the extra 包子 gives 200.'},
+{s:'r',p:'M2',q:'How much did Dad’s breakfast cost?',o:['30 塊','60 塊','90 塊','120 塊'],c:2,x:'Dad: 豆漿 30 + 燒餅 30 + 包子 30 = 90.'},
+{s:'r',p:'W1',q:'我的同學穿著一件紅色的毛衣和一條黑色的裙子，還戴著一副眼鏡。 Which person is it?',o:['Person A','Person B','Person C','Person D','Person E'],c:1,x:'B has the 紅色的毛衣, the 黑色的裙子 and 眼鏡. C wears 黑色的褲子, not a skirt; D wears a 黃色的外套.'},
+{s:'r',p:'W1',q:'這個人穿著一件藍色的襯衫和一條黑色的褲子，還戴著一頂紅色的帽子。 Which person is it?',o:['Person A','Person B','Person C','Person D','Person E'],c:4,x:'E has the 藍色的襯衫, 黑色的褲子 and 紅色的帽子. A has the red hat but a 白色的T恤; C has black pants but a 紅色的毛衣.'},
+{s:'p',q:'你要喝咖啡＿＿喝茶？',o:['或者','還是','和','跟'],c:1,x:'A choice question uses 還是. 或者 is “or” in statements.'},
+{s:'p',q:'Which sentence is correct?',o:['這件比那件很貴。','這件很比那件貴。','這件比那件貴一點兒。','這件比那件有一點兒貴。'],c:2,x:'No 很 after 比. Put 一點兒 or 多了 after the adjective.'},
+{s:'p',q:'這雙鞋＿＿，有沒有大一點兒的？',o:['小一點兒','有一點兒小','一點兒小','很小一點兒'],c:1,x:'Complaining: 有一點兒 + adj. Comparing or asking: adj + 一點兒, as in 大一點兒的.'},
+{s:'p',q:'我買了＿＿襯衫。',o:['二件','兩條','兩件','二條'],c:2,x:'Before a measure word, two is 兩. Shirts are tops, so 件.'},
+{s:'p',q:'這件毛衣＿＿便宜＿＿好看，我要買。',o:['先…再…','又…又…','還是…還是…','從…到…'],c:1,x:'又…又… = both … and ….'},
+{s:'p',q:'我＿＿刷牙，＿＿吃早飯。',o:['又…又…','雖然…但是…','先…再…','有…有…'],c:2,x:'先…再… = first …, then ….'},
+{s:'p',q:'你昨天買衣服了嗎？ 我＿＿。',o:['不買了','沒買了','不買','沒買'],c:3,x:'Didn’t do it = 沒 + verb, with no 了.'},
+{s:'p',q:'客廳裡＿＿一張沙發。',o:['有','在','是','到'],c:0,x:'Place + 有 + thing: there is a sofa in the living room.'},
+{s:'p',q:'我的書包＿＿桌子下面。',o:['有','是','往','在'],c:3,x:'Thing + 在 + place: my backpack is under the desk.'},
+{s:'p',q:'我家＿＿學校很近。',o:['從','離','往','到'],c:1,x:'A 離 B 很近 / 很遠 = A is close to / far from B.'},
+{s:'p',q:'你的手機在哪兒？ 在＿＿。',o:['書包','裡書包','書包裡','書包在'],c:2,x:'An ordinary noun needs a location word after it: 書包裡、桌子上.'},
+{s:'p',q:'老闆，蘋果＿＿？ 一斤三十塊。',o:['怎麼賣','什麼賣','賣怎麼','幾賣'],c:0,x:'怎麼賣 asks the price per unit, common at markets.'}];
+
+/* speech */
+const syn=window.speechSynthesis;let voice=null;
+function vstat(){const el=$('#vs');if(!el)return;el.textContent=!syn?`This browser can’t play audio. Open “Show script” under each question instead.`:voice?`Audio uses your device’s Chinese voice (${voice.name}). Play each clip as often as you like; the real test may play it only once or twice.`:`If Play stays silent, your device has no Chinese voice. Open “Show script” to read the clip instead.`}
+function pickVoice(){try{const vs=syn.getVoices();voice=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)&&!/HK|yue/i.test(v.lang+v.name))||null}catch(e){}vstat()}
+if(syn){pickVoice();try{syn.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function say(t,r){if(!syn)return;try{syn.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'zh-TW';if(voice)u.voice=voice;u.rate=r||.85;syn.speak(u)}catch(e){}}
+
+/* guide */
+const wordHTML=r=>`<button class="w" data-say="${esc(r[0])}"><span class="zh">${esc(r[0])}</span><span class="py">${esc(r[1])}</span><span class="en">${esc(r[2])}</span></button>`;
+document.querySelectorAll('[data-words]').forEach(el=>{el.innerHTML=T[el.dataset.words].g.map(([n,s])=>`<div class="grp"><h3>${esc(n)}</h3>${rows(s).map(wordHTML).join('')}</div>`).join('')});
+$('#colors').innerHTML=COLORS.map(c=>`<button class="sw" data-say="${esc(c[0])}"><i style="background:${c[3]}"></i><span><span class="zh">${esc(c[0])}</span><span class="py">${esc(c[1])}</span><span class="en">${esc(c[2])}</span></span></button>`).join('');
+document.querySelectorAll('[data-dlg]').forEach(el=>{el.innerHTML=DLG[el.dataset.dlg].map(([w,z,p,e])=>`<li><span class="who zh">${esc(w)}</span><button class="line" data-say="${esc(z)}"><span class="zh">${esc(z)}</span><span class="py">${esc(p)}</span><span class="en">${esc(e)}</span></button></li>`).join('')});
+$('#qa').innerHTML=QA.map(([q,a,e])=>`<li><button class="line" data-say="${esc(q)}"><span class="zh">${esc(q)}</span></button><button class="line ans" data-say="${esc(a)}"><span class="zh">${esc(a)}</span><span class="en">${esc(e)}</span></button></li>`).join('');
+$('#mw-body').innerHTML=MW.map(([g,s])=>`<tr class="gr"><td colspan="4" data-l="">${esc(g)}</td></tr>`+rows(s).map(r=>`<tr><td class="mw zh" data-l="MW"><button data-say="${esc(r[0])}">${esc(r[0])}</button></td><td data-l="Pinyin">${esc(r[1])}</td><td data-l="Used for">${esc(r[2])}</td><td class="zh" data-l="Examples">${esc(r[3])}</td></tr>`).join('')).join('');
+$('#g-menu-card').innerHTML=menuHTML();
+$('#mm-menu').innerHTML=menuHTML();
+$('#oddx').innerHTML=ODDX.map(([ph,k,why])=>`<div class="ox"><div class="ph zh">${ph.map((p,i)=>`<span class="${i===k?'odd':''}">${esc(p)}</span>`).join('')}</div><p class="mix">${esc(why)}</p></div>`).join('');
+$('#sp').innerHTML=SP.map(([f,z,e])=>`<div class="spi"><b>${esc(f)}</b><button class="zh" data-say="${esc(z)}">${esc(z)}</button><span>${esc(e)}</span></div>`).join('');
+
+/* views */
+const VIEWS=['guide','cards','drills','test'];let noTop=false;
+function cur(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'guide'}
+function show(){const v=cur();VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',()=>{show();if(!noTop){const top=$('.hero').offsetHeight;if(scrollY>top)scrollTo(0,top)}noTop=false});
+function go(id){if(cur()!=='guide'){noTop=true;location.hash='guide';show()}const el=document.getElementById(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30)}
+show();
+
+/* flashcards */
+const NAMES={all:'All topics',food:'中國菜',breakfast:'吃早餐',shop:'買東西',clothes:'衣服',home:'我的家',mw:'量詞 MW'};
+const ALL=[];
+for(const k in T)T[k].g.forEach(([n,s])=>rows(s).forEach(r=>ALL.push({h:r[0],p:r[1],e:r[2],t:k})));
+COLORS.forEach(r=>ALL.push({h:r[0],p:r[1],e:r[2],t:'clothes'}));
+MW.forEach(([g,s])=>rows(s).forEach(r=>ALL.push({h:r[0],p:r[1],e:r[2],x:r[3],t:'mw'})));
+const ck=c=>c.t+':'+c.h;
+const again=new Set(load('zh2.again',[]));
+let deck='all',order=[],pos=0,flipped=false;
+const card=$('#fc-card'),front=$('#fc-front'),back=$('#fc-back');
+$('#decks').innerHTML=Object.keys(NAMES).map(k=>`<button data-deck="${k}" aria-pressed="${k===deck}"><span class="zh">${esc(NAMES[k])}</span><span class="n">${k==='all'?ALL.length:ALL.filter(c=>c.t===k).length}</span></button>`).join('');
+function unflip(){if(!flipped)return;card.classList.add('nt');card.classList.remove('flipped');void card.offsetWidth;card.classList.remove('nt');flipped=false}
+function build(shuf){let l=ALL.filter(c=>deck==='all'||c.t===deck);if($('#fc-only').checked)l=l.filter(c=>again.has(ck(c)));if(shuf)for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}order=l;pos=0;unflip();draw()}
+function draw(){
+const marked=ALL.filter(c=>(deck==='all'||c.t===deck)&&again.has(ck(c))).length;
+if(!order.length){front.innerHTML=`<span class="fe">No cards marked “study again” in this deck yet.</span>`;back.innerHTML='';$('#fc-count').textContent='Tap “Study again” on hard cards and they collect here.';return}
+const c=order[pos],en=$('#fc-en').checked;
+front.innerHTML=`<span class="tag zh">${esc(NAMES[c.t])}</span>`+(en?`<span class="fe">${esc(c.e)}</span>`:`<span class="fz zh">${esc(c.h)}</span>`)+`<span class="hint">Tap the card or press space to flip</span>`;
+back.innerHTML=`<span class="fz zh">${esc(c.h)}</span><span class="fp">${esc(c.p)}</span><span class="fe2">${esc(c.e)}</span>`+(c.x?`<span class="fx zh">${esc(c.x)}</span>`:'');
+$('#fc-count').textContent=`Card ${pos+1} of ${order.length} · ${marked} marked “study again”`+(again.has(ck(c))?' (including this one)':'');
+}
+function flip(){if(!order.length)return;flipped=!flipped;card.classList.toggle('flipped',flipped)}
+function step(d){if(!order.length)return;unflip();pos=(pos+d+order.length)%order.length;draw()}
+function mark(a){if(!order.length)return;const c=order[pos];if(a)again.add(ck(c));else again.delete(ck(c));save('zh2.again',[...again]);if($('#fc-only').checked&&!a){order.splice(pos,1);if(pos>=order.length)pos=0;unflip();draw()}else step(1)}
+card.addEventListener('click',flip);
+$('#decks').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(!b)return;deck=b.dataset.deck;document.querySelectorAll('[data-deck]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));build(false)});
+$('#fc-en').addEventListener('change',()=>{unflip();draw()});
+$('#fc-only').addEventListener('change',()=>build(false));
+$('#fc-shuffle').addEventListener('click',()=>build(true));
+$('#fc-prev').addEventListener('click',()=>step(-1));
+$('#fc-next').addEventListener('click',()=>step(1));
+$('#fc-say').addEventListener('click',()=>{if(order.length)say(order[pos].h)});
+$('#fc-again').addEventListener('click',()=>mark(true));
+$('#fc-know').addEventListener('click',()=>mark(false));
+document.addEventListener('keydown',e=>{if($('#v-cards').hidden||e.target.closest('input,textarea,select'))return;if(e.key===' '||e.key==='Enter'){if(e.target.closest('button'))return;e.preventDefault();flip()}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+build(false);
+
+/* practice test */
+const PART={v:'Part A · 詞彙 Vocabulary',l:'Part B · 聽力 Listening',r:'Part C · 閱讀 Reading',p:'Part D · 句型 Sentence patterns'};
+let ans=load('zh2.ans3',{}),graded=false;
+function prog(){const n=Object.keys(ans).length;$('#t-prog').textContent=`${n} of ${Q.length} answered`}
+function renderTest(){
+let h='',part='';const seen={};
+Q.forEach((q,i)=>{
+if(q.s!==part){if(part)h+='</div>';part=q.s;h+=`<div class="part"><h3>${PART[q.s]}<span>${Q.filter(x=>x.s===q.s).length} questions</span></h3>`+(q.s==='l'?'<p class="vs" id="vs"></p>':'')}
+if(q.p&&!seen[q.p]&&PAS[q.p].who){seen[q.p]=1;const p=PAS[q.p];h+=`<div class="pas"><h4 class="zh">${esc(p.t)}</h4>${sceneHTML(p.ppl,false)}<p class="gl">${esc(p.g)}</p></div>`}
+if(q.p&&!seen[q.p]){seen[q.p]=1;const p=PAS[q.p];if(p.menu&&!seen.menu){seen.menu=1;h+=`<div style="margin-top:14px">${menuHTML()}</div>`}h+=`<div class="pas"><h4 class="zh">${esc(p.t)}<button class="pill" data-say="${esc(p.x)}">▶ Hear it</button></h4><p class="zh">${esc(p.x)}</p><p class="gl">${esc(p.g)}</p></div>`}
+h+=`<div class="q" id="q${i}"><div class="qn">${i+1}</div><div><p class="qp">${esc(q.q)}</p>`+(q.a?`<div class="aud"><button class="pill" data-say="${esc(q.a)}">▶ Play</button><button class="pill" data-say="${esc(q.a)}" data-rate=".6">Slow</button><details><summary>Show script</summary><span class="zh">${esc(q.a)}</span></details></div>`:'')+`<div class="opts2">${q.o.map((t,j)=>`<button class="opt${ans[i]===j?' on':''}" data-q="${i}" data-j="${j}"><span class="bub">${'ABCDE'[j]}</span><span class="ot">${esc(t)}</span></button>`).join('')}</div><p class="ex" hidden>${esc(q.x)}</p></div></div>`;
+});
+$('#t-body').innerHTML=h+'</div>';vstat();prog();
+}
+function pickOpt(i,j){if(graded)return;ans[i]=j;save('zh2.ans3',ans);document.querySelectorAll(`#q${i} .opt`).forEach((b,k)=>b.classList.toggle('on',k===j));prog()}
+function grade(){
+graded=true;const tally={v:[0,0],l:[0,0],r:[0,0],p:[0,0]},miss=[];
+Q.forEach((q,i)=>{const el=$('#q'+i),a=ans[i];tally[q.s][1]++;
+el.querySelectorAll('.opt').forEach((b,k)=>{b.classList.toggle('right',k===q.c);b.classList.toggle('wrong',k===a&&a!==q.c)});
+el.classList.toggle('skip',a===undefined);el.querySelector('.ex').hidden=false;
+if(a===q.c)tally[q.s][0]++;else miss.push(i)});
+const pts=(Q.length-miss.length)*100/Q.length;
+$('#t-big').innerHTML=`${+pts.toFixed(1)}<small> / 100</small>`;
+$('#t-parts').innerHTML=Object.keys(tally).map(k=>{const[a,b]=tally[k];return`<div class="pr"><span>${PART[k].split(' · ')[1]}</span><span class="meter"><i style="width:${a/b*100}%"></i></span><b>${a} / ${b}</b></div>`}).join('');
+$('#t-miss').innerHTML=miss.length?'Go back to: '+miss.map(i=>`<button data-jump="${i}">${i+1}</button>`).join(''):'A perfect sheet. 考試加油！';
+$('#t-score').hidden=false;$('#t-score').scrollIntoView({behavior:'smooth',block:'center'});
+$('#t-grade').textContent='Graded';$('#t-grade').disabled=true;
+}
+function clearT(){ans={};save('zh2.ans3',ans);graded=false;$('#t-score').hidden=true;$('#t-grade').textContent='Grade my sheet';$('#t-grade').disabled=false;renderTest()}
+$('#t-grade').addEventListener('click',grade);
+$('#t-clear').addEventListener('click',clearT);
+$('#t-miss').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)$('#q'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'center'})});
+renderTest();
+
+/* drills */
+const NUM=['','一','兩','三'],PAY={100:'一百',200:'兩百',300:'三百',500:'五百',1000:'一千',2000:'兩千'};
+const PEOPLE=['媽媽','爸爸','哥哥','姐姐','弟弟','妹妹','朋友'],FEM=['媽媽','姐姐','妹妹'];
+const ta=w=>FEM.includes(w)?'她':'他';
+const TWO=['餃子','包子','油條','燒餅','米飯'];
+function opts(ans,alts){const s=new Set([ans]);alts.forEach(a=>{if(a>0&&Number.isInteger(a)&&s.size<4)s.add(a)});let k=0;while(s.size<4&&k<80){const c=ans+(rnd(2)?1:-1)*pick([10,20,30,40,50])*(1+rnd(2));if(c>0)s.add(c);k++}return shuffle([...s])}
+function genMenu(){
+const bf=Math.random()<.35;
+const foods=MI.filter(i=>bf?(i.sec===2&&i.n!=='豆漿'):(i.sec===0||(i.sec===1&&i.n!=='米飯')));
+const drinks=MI.filter(i=>i.sec===3||(bf&&i.n==='豆漿'));
+const comp=shuffle(PEOPLE).slice(0,1+rnd(2)),ppl=['我',...comp];
+const fs=shuffle(foods).slice(0,ppl.length+1);
+const L=[],S=[];
+S.push(`${pick(bf?['星期六早上','今天早上']:['今天中午','昨天晚上','星期天中午'])}，我跟${comp.join('和')}去${bf?'學校附近的早餐店':'王家小吃店'}吃${bf?'早飯':'飯'}。`);
+S.push(ppl.map((w,i)=>{const it=fs[i],q=TWO.includes(it.n)&&Math.random()<.5?2:1;L.push({w,it,q,t:''});return`${w}點了${NUM[q]}${it.mw}${it.n}`}).join('，')+'。');
+const d=pick(drinks),each=Math.random()<.5;
+if(each){L.push({w:'*',it:d,q:ppl.length,t:'each'});S.push(`我們${NUM[ppl.length]}個人各要了一${d.mw}${d.n}。`)}
+else{const w=pick(ppl);L.push({w,it:d,q:1,t:''});S.push(`${w}還要了一${d.mw}${d.n}。`)}
+if(Math.random()<.45){const w=pick(comp),it=fs[ppl.length];L.push({w,it,q:1,t:'add'});S.push(`後來${w}說${ta(w)}還很餓，又要了一${it.mw}${it.n}。`)}
+const cx=Math.random()<.3?L.find(l=>l.w!=='我'&&l.w!=='*'&&!l.t)||null:null;
+if(cx){cx.t='cancel';S.push(`可是${cx.w}等了很久，${ta(cx.w)}的${cx.it.n}還沒來，所以${ta(cx.w)}說不要了。`)}
+const disc=Math.random()<.22?pick([8,9]):0;
+if(disc)S.push(`老闆說今天打${disc===8?'八':'九'}折。`);
+const sum=(o,who)=>{let s=0;L.forEach(l=>{if(who&&l.w!==who&&l.w!=='*')return;if(l.t==='cancel'&&!o.c)return;if(l.t==='add'&&o.a)return;let q=l.q;if(l.t==='each')q=o.e?(who?0:1):(who?1:l.q);s+=l.it.pr*q});return s};
+const fin=o=>{const s=sum(o);return disc&&!o.d?s*disc/10:s};
+const used=L.filter(l=>l.t!=='cancel'),line=l=>`${l.it.n} ${l.it.pr}${l.q>1?' × '+l.q:''}`;
+const T0=fin({});let type=pick(['total','total','change','person']),q,ans,alts,why;
+const who=pick(ppl);if(type==='person'&&(disc||sum({},who)===0))type='total';
+if(type==='person'){ans=sum({},who);alts=[sum({c:1},who),sum({e:1},who),sum({a:1},who),T0];q=who==='我'?'How much did the speaker’s own order cost?':`How much did ${who}’s order cost?`;why=used.filter(l=>l.w===who||l.w==='*').map(l=>l.w==='*'?`${l.it.n} ${l.it.pr} (各: one each)`:line(l)).join(' + ')+` = ${ans}.`}
+else{
+why=used.map(line).join(' + ')+` = ${sum({})}`;
+if(each)why+=`. 各 means every person gets one, so ${d.n} × ${ppl.length}`;
+if(cx)why+=`. The ${cx.it.n} was cancelled (不要了), so it isn’t counted`;
+if(disc)why+=`. 打${disc===8?'八':'九'}折: ${sum({})} × 0.${disc} = ${T0}`;
+alts=[fin({e:1}),fin({a:1}),fin({c:1}),fin({d:1})];
+if(type==='change'){const paid=[100,200,300,500,1000,2000].find(p=>p>T0);S.push(`我給老闆${PAY[paid]}塊。`);ans=paid-T0;alts=alts.map(a=>paid-a);q='How much change should the speaker get back?';why+=`. Change: ${paid} − ${T0} = ${ans}`}
+else{ans=T0;q='How much did they pay altogether (一共)?'}
+why+='.'}
+const o=opts(ans,alts);
+return{passage:S.join(''),q,o:o.map(v=>v+' 塊'),c:o.indexOf(ans),x:why};
+}
+function genOdd(){let[a,b]=pick(PAIRS);if(rnd(2))[a,b]=[b,a];const A=CATS[a],B=CATS[b],one=pick(B[2].split('、'));const o=shuffle([...shuffle(A[2].split('、')).slice(0,3),one]);return{q:'Which one doesn’t belong?',o,c:o.indexOf(one),x:`${one} is ${B[0]}. The other three are ${A[1]}.`}}
+const TOPS=['T恤','襯衫','毛衣','外套'],BOTS=['褲子','短褲','裙子'],SHOES=['運動鞋','靴子','鞋子'],SC=['黑色','白色','咖啡色','紅色','灰色','藍色'];
+const HAIR=()=>({s:pick(['short','long','pony']),c:pick(['#222222','#4a2f1d','#7a4b2a','#b98a3e'])}),SKIN=()=>pick(['#f2c9a0','#d9a679','#a8754f','#f7d8be']);
+const other=(a,v)=>pick(a.filter(x=>x!==v));
+function randPerson(){const dr=Math.random()<.15;return{top:dr?null:{t:pick(TOPS),c:pick(CN)},dress:dr?{c:pick(CN)}:null,bottom:dr?null:{t:pick(BOTS),c:pick(CN)},shoes:{t:pick(SHOES),c:pick(SC)},hat:Math.random()<.35?pick(CN):null,glasses:Math.random()<.35,scarf:Math.random()<.2?pick(CN):null,hair:HAIR(),skin:SKIN()}}
+function itemsOf(p){const it=p.dress?[{k:'dress',c:p.dress.c}]:[{k:'top',t:p.top.t,c:p.top.c},{k:'bottom',t:p.bottom.t,c:p.bottom.c}];it.push({k:'shoes',t:p.shoes.t,c:p.shoes.c});it.push(p.hat?{k:'hat',c:p.hat}:{k:'nohat'});it.push(p.glasses?{k:'glasses'}:{k:'noglasses'});if(p.scarf)it.push({k:'scarf',c:p.scarf});return it}
+const has=(p,i)=>!!({top:()=>p.top&&p.top.t===i.t&&p.top.c===i.c,bottom:()=>p.bottom&&p.bottom.t===i.t&&p.bottom.c===i.c,dress:()=>p.dress&&p.dress.c===i.c,shoes:()=>p.shoes.t===i.t&&p.shoes.c===i.c,hat:()=>p.hat===i.c,nohat:()=>!p.hat,glasses:()=>p.glasses,noglasses:()=>!p.glasses,scarf:()=>p.scarf===i.c})[i.k]();
+function mutate(p,i){const q=JSON.parse(JSON.stringify(p));
+if(i.k==='top'){if(rnd(2))q.top.c=other(CN,q.top.c);else q.top.t=other(TOPS,q.top.t)}
+else if(i.k==='bottom'){if(rnd(2))q.bottom.c=other(CN,q.bottom.c);else q.bottom.t=other(BOTS,q.bottom.t)}
+else if(i.k==='dress')q.dress.c=other(CN,q.dress.c);
+else if(i.k==='shoes'){if(rnd(2))q.shoes.c=other(SC,q.shoes.c);else q.shoes.t=other(SHOES,q.shoes.t)}
+else if(i.k==='hat')q.hat=rnd(2)?null:other(CN,q.hat);
+else if(i.k==='glasses')q.glasses=false;
+else if(i.k==='scarf')q.scarf=rnd(2)?null:other(CN,q.scarf);
+else if(i.k==='nohat')q.hat=pick(CN);
+else if(i.k==='noglasses')q.glasses=true;
+return q}
+const phr=i=>({top:`一件${i.c}的${i.t}`,bottom:`一條${i.c}的${i.t}`,dress:`一件${i.c}的洋裝`,shoes:`一雙${i.c}的${i.t}`,hat:`一頂${i.c}的帽子`,glasses:'一副眼鏡',scarf:`一條${i.c}的圍巾`})[i.k];
+const joinZh=a=>a.length<2?a[0]:a.slice(0,-1).join('、')+'和'+a[a.length-1];
+function reason(p,i){const tp=p.dress?`穿${p.dress.c}的洋裝`:`穿${p.top.c}的${p.top.t}`;return({top:tp,dress:tp,bottom:p.dress?`穿${p.dress.c}的洋裝`:`穿${p.bottom.c}的${p.bottom.t}`,shoes:`穿${p.shoes.c}的${p.shoes.t}`,hat:p.hat?`戴${p.hat}的帽子`:'沒戴帽子',glasses:'沒戴眼鏡',scarf:p.scarf?`戴${p.scarf}的圍巾`:'沒戴圍巾',nohat:`戴著${p.hat}的帽子`,noglasses:'戴著眼鏡'})[i.k]}
+function genWho(){
+for(let tries=0;tries<200;tries++){
+const t=randPerson(),all=itemsOf(t),D=all.filter(i=>['top','bottom','dress','hat','glasses','scarf'].includes(i.k));
+if(D.length<3||Math.random()<.4)D.push(all.find(i=>i.k==='shoes'));
+const negs=all.filter(i=>i.k==='nohat'||i.k==='noglasses');
+if(negs.length&&Math.random()<.35)D.push(pick(negs));
+const ord=shuffle(D),ppl=[];
+for(let n=0;n<4;n++){let q=mutate(t,ord[n%ord.length]);if(n>=2&&Math.random()<.5)q=mutate(q,pick(D));
+q.hair=HAIR();q.skin=SKIN();
+if(!D.some(i=>i.k==='shoes')&&Math.random()<.5)q.shoes={t:pick(SHOES),c:pick(SC)};
+if(!D.some(i=>i.k==='hat'||i.k==='nohat')&&Math.random()<.3)q.hat=q.hat?null:pick(CN);
+if(!D.some(i=>i.k==='glasses'||i.k==='noglasses')&&Math.random()<.3)q.glasses=!q.glasses;
+ppl.push(q)}
+if(ppl.some(p=>D.every(i=>has(p,i))))continue;
+const sig=p=>capOf(p);if(new Set([t,...ppl].map(sig)).size<5)continue;
+const pos=rnd(5);ppl.splice(pos,0,t);
+const subj=pick(['這個人','我的朋友','我的同學']);
+const wear=D.filter(i=>['top','bottom','dress','shoes'].includes(i.k)).map(phr),acc=D.filter(i=>['hat','glasses','scarf'].includes(i.k)).map(phr),neg=D.filter(i=>i.k==='nohat'||i.k==='noglasses');
+let text=`${subj}穿著${joinZh(wear)}`;if(acc.length)text+=`，還戴著${joinZh(acc)}`;if(neg.length)text+=`，可是沒戴${neg[0].k==='nohat'?'帽子':'眼鏡'}`;text+='。';
+const x=`It’s ${'ABCDE'[pos]}. `+ppl.map((p,i)=>i===pos?'':`${'ABCDE'[i]} ${reason(p,D.find(it=>!has(p,it)))}`).filter(Boolean).join('; ')+'.';
+return{ppl,c:pos,text,x}}
+return null}
+const W={r:0,n:0};
+function newWho(){const g=genWho();if(!g)return;W.g=g;W.done=false;$('#wh').innerHTML=`<p class="dp zh">${esc(g.text)}</p><p style="margin:0 0 10px"><button class="pill" data-say="${esc(g.text)}">▶ Hear it</button></p><p class="qp">Which person is it? Tap them.</p>${sceneHTML(g.ppl,true)}<p class="ex" hidden>${esc(g.x)}</p><button class="primary nx" hidden>Next question →</button>`;$('#wh-tally').textContent=W.n?`${W.r} of ${W.n} right`:''}
+$('#wh').addEventListener('click',e=>{if(e.target.closest('.nx')){newWho();return}const f=e.target.closest('.fig');if(!f||W.done)return;W.done=true;const j=+f.dataset.f;W.n++;if(j===W.g.c)W.r++;$('#wh').querySelectorAll('.fig').forEach((x,i)=>{x.classList.toggle('right',i===W.g.c);x.classList.toggle('wrong',i===j&&j!==W.g.c);x.querySelector('.cap').hidden=false});$('#wh .ex').hidden=false;$('#wh .nx').hidden=false;$('#wh-tally').textContent=`${W.r} of ${W.n} right`});
+newWho();
+const DS={mm:{r:0,n:0,g:genMenu},od:{r:0,n:0,g:genOdd}};
+function tally(k){const d=DS[k];$('#'+k+'-tally').textContent=d.n?`${d.r} of ${d.n} right`:''}
+function newDrill(k){const d=DS[k],q=d.g();d.q=q;d.done=false;$('#'+k).innerHTML=(q.passage?`<p class="dp zh">${esc(q.passage)}</p><p style="margin:0 0 10px"><button class="pill" data-say="${esc(q.passage)}">▶ Hear it</button></p>`:'')+`<p class="qp">${esc(q.q)}</p><div class="opts2">${q.o.map((t,j)=>`<button class="opt" data-j="${j}"><span class="bub">${'ABCDE'[j]}</span><span class="ot">${esc(t)}</span></button>`).join('')}</div><p class="ex" hidden>${esc(q.x)}</p><button class="primary nx" hidden>Next question →</button>`;tally(k)}
+['mm','od'].forEach(k=>{$('#'+k).addEventListener('click',e=>{const d=DS[k];if(e.target.closest('.nx')){newDrill(k);return}const b=e.target.closest('.opt');if(!b||d.done)return;d.done=true;const j=+b.dataset.j;d.n++;if(j===d.q.c)d.r++;$('#'+k).querySelectorAll('.opt').forEach((x,i)=>{x.classList.toggle('on',i===j);x.classList.toggle('right',i===d.q.c);x.classList.toggle('wrong',i===j&&j!==d.q.c)});$('#'+k+' .ex').hidden=false;$('#'+k+' .nx').hidden=false;tally(k)});newDrill(k)});
+
+/* vocab recognition */
+const VOC=[],seenH=new Set(),addV=(r,t,g)=>{if(seenH.has(r[0]))return;seenH.add(r[0]);VOC.push({h:r[0],p:r[1],e:r[2],t,g})};
+for(const k in T)T[k].g.forEach(([n,s],gi)=>rows(s).forEach(r=>addV(r,k,k+gi)));
+COLORS.forEach(r=>addV(r,'clothes','colors'));
+MW.forEach(([n,s],gi)=>rows(s).forEach(r=>addV(r,'mw','mw'+gi)));
+const plain=e=>e.replace(/\s*\((also|written|spoken)[^)]*\)/g,'').trim();
+const VM={r:0,n:0,streak:0,deck:'all',mode:'zh',only:false,miss:new Set(load('zh2.vmiss',[]))};
+function vt(){$('#vr-tally').textContent=VM.n?`${VM.r} of ${VM.n} right`+(VM.streak>2?` · ${VM.streak} in a row`:''):'';$('#vr-miss').textContent=VM.miss.size?`${VM.miss.size} missed word${VM.miss.size===1?'':'s'} saved`:''}
+function newVocab(play){
+const box=$('#vr-q'),pool=VOC.filter(v=>(VM.deck==='all'||v.t===VM.deck)&&(!VM.only||VM.miss.has(v.h)));VM.q=null;
+if(!pool.length){box.innerHTML='<p class="qp">No missed words in this topic yet. Turn off “Only words I missed” to keep practicing.</p>';vt();return}
+const it=pick(pool),pe=plain(it.e),ds=[];
+for(const v of [...shuffle(VOC.filter(v=>v.g===it.g)),...shuffle(VOC.filter(v=>v.t===it.t&&v.g!==it.g)),...shuffle(VOC.filter(v=>v.t!==it.t))]){if(ds.length===3)break;if(v.h!==it.h&&plain(v.e)!==pe&&!ds.some(d=>d.h===v.h||plain(d.e)===plain(v.e)))ds.push(v)}
+const opts=shuffle([it,...ds]),m=VM.mode;VM.q={it,c:opts.indexOf(it)};VM.done=false;
+const prompt=m==='zh'?`<span class="vbig2 zh">${esc(it.h)}</span>`:m==='en'?`<span class="en2">${esc(pe)}</span>`:`<button class="pill big-play" data-say="${esc(it.h)}">▶ Play the word</button>`;
+box.innerHTML=`<div class="vprompt">${prompt}</div><div class="opts2">${opts.map((v,j)=>`<button class="opt" data-j="${j}"><span class="bub">${'ABCD'[j]}</span><span class="ot${m==='zh'?'':' zh vz'}">${esc(m==='zh'?plain(v.e):v.h)}</span></button>`).join('')}</div><div class="vans" hidden><button class="w" data-say="${esc(it.h)}"><span class="zh">${esc(it.h)}</span><span class="py">${esc(it.p)}</span><span class="en">${esc(it.e)}</span></button></div><button class="primary nx" hidden>Next word →</button>`;
+if(m==='ear'&&play)say(it.h);
+vt()}
+function answerV(j){const q=VM.q;if(!q||VM.done)return;VM.done=true;const ok=j===q.c;VM.n++;if(ok){VM.r++;VM.streak++;if(VM.only)VM.miss.delete(q.it.h)}else{VM.streak=0;VM.miss.add(q.it.h);again.add(q.it.t+':'+q.it.h);save('zh2.again',[...again])}
+save('zh2.vmiss',[...VM.miss]);
+$('#vr-q').querySelectorAll('.opt').forEach((x,i)=>{x.classList.toggle('on',i===j);x.classList.toggle('right',i===q.c);x.classList.toggle('wrong',i===j&&!ok)});
+$('#vr-q .vans').hidden=false;const nx=$('#vr-q .nx');nx.hidden=false;try{nx.focus({preventScroll:true})}catch(e){}vt()}
+$('#vr-decks').innerHTML=Object.keys(NAMES).map(k=>`<button data-vd="${k}" aria-pressed="${k==='all'}"><span class="zh">${esc(NAMES[k])}</span><span class="n">${k==='all'?VOC.length:VOC.filter(v=>v.t===k).length}</span></button>`).join('');
+$('#vr-decks').addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(!b)return;VM.deck=b.dataset.vd;$('#vr-decks').querySelectorAll('[data-vd]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));newVocab(true)});
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{VM.mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));newVocab(true)}));
+$('#vr-only').addEventListener('change',e=>{VM.only=e.target.checked;newVocab(true)});
+$('#vr-q').addEventListener('click',e=>{if(e.target.closest('.nx')){newVocab(true);return}const b=e.target.closest('.opt');if(b)answerV(+b.dataset.j)});
+document.addEventListener('keydown',e=>{if($('#v-drills').hidden||e.target.closest('input,textarea,select'))return;const n='1234'.indexOf(e.key);if(n>=0&&VM.q&&!VM.done){answerV(n);return}if(e.key==='Enter'&&VM.done&&!e.target.closest('button')){e.preventDefault();newVocab(true)}});
+newVocab(false);
+
+/* shared clicks */
+document.addEventListener('click',e=>{
+const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+const o=e.target.closest('.opt[data-q]');if(o){pickOpt(+o.dataset.q,+o.dataset.j);return}
+const d=e.target.closest('[data-dlg-say]');if(d){say(DLG[d.dataset.dlgSay].map(l=>l[1]).join('　'),.9);return}
+const s=e.target.closest('[data-say]');if(s)say(s.dataset.say,+s.dataset.rate||.85);
+});
+}
+</script>
+</body>
+</html>
