@@ -429,6 +429,7 @@ button.fig:hover{background:#fff}
 .chk input{width:20px;height:20px;accent-color:var(--redbg)}
 .vprompt{display:grid;place-items:center;min-height:140px;background:var(--card);border-radius:12px;margin-bottom:12px;padding:14px;text-align:center}
 .vbig2{font-size:clamp(54px,12vw,86px);line-height:1.1}
+.vpy{font-size:24px;color:var(--red);font-weight:600;margin-top:4px}
 .en2{font-size:clamp(24px,4.5vw,34px);font-weight:700;line-height:1.2}
 .vz{font-size:24px}
 .big-play{font-size:18px;padding:12px 26px;min-height:54px}
@@ -1198,7 +1199,7 @@ if(!pool.length){box.innerHTML='<p class="qp">No missed words in this topic yet.
 const it=pick(pool),pe=plain(it.e),ds=[];
 for(const v of [...shuffle(VOC.filter(v=>v.g===it.g)),...shuffle(VOC.filter(v=>v.t===it.t&&v.g!==it.g)),...shuffle(VOC.filter(v=>v.t!==it.t))]){if(ds.length===3)break;if(v.h!==it.h&&plain(v.e)!==pe&&!ds.some(d=>d.h===v.h||plain(d.e)===plain(v.e)))ds.push(v)}
 const opts=shuffle([it,...ds]),m=VM.mode;VM.q={it,c:opts.indexOf(it)};VM.done=false;
-const prompt=m==='zh'?`<span class="vbig2 zh">${esc(it.h)}</span>`:m==='en'?`<span class="en2">${esc(pe)}</span>`:`<button class="pill big-play" data-say="${esc(it.h)}">▶ Play the word</button>`;
+const prompt=m==='zh'?`<span class="vbig2 zh">${esc(it.h)}</span><span class="vpy">${esc(it.p)}</span>`:m==='en'?`<span class="en2">${esc(pe)}</span>`:`<button class="pill big-play" data-say="${esc(it.h)}">▶ Play the word</button>`;
 box.innerHTML=`<div class="vprompt">${prompt}</div><div class="opts2">${opts.map((v,j)=>`<button class="opt" data-j="${j}"><span class="bub">${'ABCD'[j]}</span><span class="ot${m==='zh'?'':' zh vz'}">${esc(m==='zh'?plain(v.e):v.h)}</span></button>`).join('')}</div><div class="vans" hidden><button class="w" data-say="${esc(it.h)}"><span class="zh">${esc(it.h)}</span><span class="py">${esc(it.p)}</span><span class="en">${esc(it.e)}</span></button></div><button class="primary nx" hidden>Next word →</button>`;
 if(m==='ear'&&play)say(it.h);
 vt()}
