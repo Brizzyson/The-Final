@@ -516,8 +516,8 @@ button.fig:hover{background:#fff}
 </style>
 <div class="thead">
 <div><h2 class="zh">模擬考 <span class="en" style="font-family:Figtree,sans-serif;font-size:.5em;color:var(--mut);font-weight:600">Practice scantron</span></h2>
-<p>50 questions, 2 points each, in the same four parts as your exam: odd-one-out in vocabulary, and menu math and a who-is-it picture in reading. Fill in a bubble for each, then grade the sheet to see what you missed and why. Every new test shuffles the questions, the answer letters and the people in the picture.</p></div>
-<div class="btns"><span class="prog" id="t-prog"></span><button class="ghost" id="t-clear">New shuffled test</button><button class="primary" id="t-grade">Grade my sheet</button></div>
+<p>50 questions, 2 points each, in the same four parts as your exam: odd-one-out in vocabulary, and menu math and a who-is-it picture in reading. Fill in a bubble for each, then grade the sheet to see what you missed and why. Every new test writes new questions from your words: different vocabulary, prices, orders, homes and people.</p></div>
+<div class="btns"><span class="prog" id="t-prog"></span><button class="ghost" id="t-clear">New test</button><button class="primary" id="t-grade">Grade my sheet</button></div>
 </div>
 <div class="score" id="t-score" hidden><div class="big" id="t-big"></div><div class="parts" id="t-parts"></div><p class="missed" id="t-miss"></p></div>
 <div id="t-body" class="mix"></div>
@@ -1101,52 +1101,6 @@ $('#fc-know').addEventListener('click',()=>mark(false));
 document.addEventListener('keydown',e=>{if($('#v-cards').hidden||e.target.closest('input,textarea,select'))return;if(e.key===' '||e.key==='Enter'){if(e.target.closest('button'))return;e.preventDefault();flip()}else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
 build(false);
 
-/* practice test */
-const PART={v:'Part A · 詞彙 Vocabulary',l:'Part B · 聽力 Listening',r:'Part C · 閱讀 Reading',p:'Part D · 句型 Sentence patterns'};
-function buildTest(){
-const perm=shuffle([0,1,2,3,4]),qs=[];
-['v','l','r','p'].forEach(part=>{
-const groups=[];Q.filter(q=>q.s===part).forEach(q=>{let g=q.p&&groups.find(g=>g.k===q.p);if(!g){g={k:q.p,qs:[]};groups.push(g)}g.qs.push(q)});
-shuffle(groups).forEach(g=>shuffle(g.qs).forEach(q=>{
-let o,c,x=q.x;
-if(q.p&&PAS[q.p].who){o=q.o;c=perm.indexOf(q.c);x=x.replace(/\{(\d)\}/g,(m,d)=>'ABCDE'[perm.indexOf(+d)])}
-else{const idx=shuffle(q.o.map((_,k)=>k));o=idx.map(k=>q.o[k]);c=idx.indexOf(q.c)}
-qs.push({s:q.s,p:q.p,a:q.a,q:q.q,o,c,x})}))});
-return{qs,perm,ans:{}}}
-let TEST=load('zh2.test5',null),graded=false;
-if(!TEST||!Array.isArray(TEST.qs)||TEST.qs.length!==Q.length||!Array.isArray(TEST.perm))TEST=buildTest();
-const saveT=()=>save('zh2.test5',TEST);saveT();
-function prog(){const n=Object.keys(TEST.ans).length;$('#t-prog').textContent=`${n} of ${TEST.qs.length} answered`}
-function renderTest(){
-let h='',part='';const seen={};
-TEST.qs.forEach((q,i)=>{
-if(q.s!==part){if(part)h+='</div>';part=q.s;h+=`<div class="part"><h3>${PART[q.s]}<span>${TEST.qs.filter(x=>x.s===q.s).length} questions</span></h3>`+(q.s==='l'?'<p class="vs" id="vs"></p>':'')}
-if(q.p&&!seen[q.p]&&PAS[q.p].who){seen[q.p]=1;const p=PAS[q.p];h+=`<div class="pas"><h4 class="zh">${esc(p.t)}</h4>${sceneHTML(TEST.perm.map(k=>p.ppl[k]),false)}<p class="gl">${esc(p.g)}</p></div>`}
-if(q.p&&!seen[q.p]){seen[q.p]=1;const p=PAS[q.p];if(p.menu&&!seen.menu){seen.menu=1;h+=`<div style="margin-top:14px">${menuHTML()}</div>`}h+=`<div class="pas"><h4 class="zh">${esc(p.t)}<button class="pill" data-say="${esc(p.x)}">▶ Hear it</button></h4><p class="zh">${esc(p.x)}</p><p class="gl">${esc(p.g)}</p></div>`}
-h+=`<div class="q" id="q${i}"><div class="qn">${i+1}</div><div><p class="qp">${esc(q.q)}</p>`+(q.a?`<div class="aud"><button class="pill" data-say="${esc(q.a)}">▶ Play</button><button class="pill" data-say="${esc(q.a)}" data-rate=".6">Slow</button><details><summary>Show script</summary><span class="zh">${esc(q.a)}</span></details></div>`:'')+`<div class="opts2">${q.o.map((t,j)=>`<button class="opt${TEST.ans[i]===j?' on':''}" data-q="${i}" data-j="${j}"><span class="bub">${'ABCDE'[j]}</span><span class="ot">${esc(t)}</span></button>`).join('')}</div><p class="ex" hidden>${esc(q.x)}</p></div></div>`;
-});
-$('#t-body').innerHTML=h+'</div>';vstat();prog();
-}
-function pickOpt(i,j){if(graded)return;TEST.ans[i]=j;saveT();document.querySelectorAll(`#q${i} .opt`).forEach((b,k)=>b.classList.toggle('on',k===j));prog()}
-function grade(){
-graded=true;const tally={v:[0,0],l:[0,0],r:[0,0],p:[0,0]},miss=[];
-TEST.qs.forEach((q,i)=>{const el=$('#q'+i),a=TEST.ans[i];tally[q.s][1]++;
-el.querySelectorAll('.opt').forEach((b,k)=>{b.classList.toggle('right',k===q.c);b.classList.toggle('wrong',k===a&&a!==q.c)});
-el.classList.toggle('skip',a===undefined);el.querySelector('.ex').hidden=false;
-if(a===q.c)tally[q.s][0]++;else miss.push(i)});
-const pts=(TEST.qs.length-miss.length)*100/TEST.qs.length;
-$('#t-big').innerHTML=`${+pts.toFixed(1)}<small> / 100</small>`;
-$('#t-parts').innerHTML=Object.keys(tally).map(k=>{const[a,b]=tally[k];return`<div class="pr"><span>${PART[k].split(' · ')[1]}</span><span class="meter"><i style="width:${a/b*100}%"></i></span><b>${a} / ${b}</b></div>`}).join('');
-$('#t-miss').innerHTML=(miss.length?'Go back to: '+miss.map(i=>`<button data-jump="${i}">${i+1}</button>`).join(''):'A perfect sheet. 考試加油！')+' <button class="primary" id="t-again" style="min-width:0;border-radius:12px;color:#fff;background:var(--redbg);border-color:var(--redbg);padding:0 16px">New shuffled test</button>';
-$('#t-score').hidden=false;$('#t-score').scrollIntoView({behavior:'smooth',block:'center'});
-$('#t-grade').textContent='Graded';$('#t-grade').disabled=true;
-}
-function clearT(){TEST=buildTest();saveT();graded=false;$('#t-score').hidden=true;$('#t-grade').textContent='Grade my sheet';$('#t-grade').disabled=false;renderTest();const top=$('#v-test');if(top)top.scrollIntoView({behavior:'smooth',block:'start'})}
-$('#t-grade').addEventListener('click',grade);
-$('#t-clear').addEventListener('click',clearT);
-$('#t-miss').addEventListener('click',e=>{if(e.target.closest('#t-again')){clearT();return}const b=e.target.closest('[data-jump]');if(b)$('#q'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'center'})});
-renderTest();
-
 /* drills */
 const NUM=['','一','兩','三'],PAY={100:'一百',200:'兩百',300:'三百',500:'五百',1000:'一千',2000:'兩千'};
 const PEOPLE=['媽媽','爸爸','哥哥','姐姐','弟弟','妹妹','朋友'],FEM=['媽媽','姐姐','妹妹'];
@@ -1240,7 +1194,7 @@ const VOC=[],seenH=new Set(),addV=(r,t,g)=>{if(seenH.has(r[0]))return;seenH.add(
 for(const k in T)T[k].g.forEach(([n,s],gi)=>rows(s).forEach(r=>addV(r,k,k+gi)));
 COLORS.forEach(r=>addV(r,'clothes','colors'));
 MW.forEach(([n,s],gi)=>rows(s).forEach(r=>addV(r,'mw','mw'+gi)));
-const plain=e=>e.replace(/\s*\((also|written|spoken)[^)]*\)/g,'').trim();
+const plain=e=>e.replace(/\s*\((also|written|spoken|your card)[^)]*\)/g,'').trim();
 const VM={r:0,n:0,streak:0,deck:'all',mode:'zh',only:false,miss:new Set(load('zh2.vmiss',[]).filter(h=>seenH.has(h)))};
 function vt(){$('#vr-tally').textContent=VM.n?`${VM.r} of ${VM.n} right`+(VM.streak>2?` · ${VM.streak} in a row`:''):'';$('#vr-miss').textContent=VM.miss.size?`${VM.miss.size} missed word${VM.miss.size===1?'':'s'} saved`:''}
 function newVocab(play){
@@ -1264,6 +1218,160 @@ $('#vr-only').addEventListener('change',e=>{VM.only=e.target.checked;newVocab(tr
 $('#vr-q').addEventListener('click',e=>{if(e.target.closest('.nx')){newVocab(true);return}const b=e.target.closest('.opt');if(b)answerV(+b.dataset.j)});
 document.addEventListener('keydown',e=>{if($('#v-drills').hidden||e.target.closest('input,textarea,select'))return;const n='1234'.indexOf(e.key);if(n>=0&&VM.q&&!VM.done){answerV(n);return}if(e.key==='Enter'&&VM.done&&!e.target.closest('button')){e.preventDefault();newVocab(true)}});
 newVocab(false);
+
+/* practice test: new questions every time */
+const PART={v:'Part A · 詞彙 Vocabulary',l:'Part B · 聽力 Listening',r:'Part C · 閱讀 Reading',p:'Part D · 句型 Sentence patterns'};
+function zh(n){const d='零一二三四五六七八九';if(!n)return'零';let s='';const q=Math.floor(n/1000),b=Math.floor(n%1000/100),t=Math.floor(n%100/10),o=n%10;
+if(q)s+=(q===2?'兩':d[q])+'千';
+if(b)s+=(b===2?'兩':d[b])+'百';else if(q&&(t||o))s+='零';
+if(t)s+=(t===1&&!q&&!b?'':d[t])+'十';else if(b&&o)s+='零';
+if(o)s+=d[o];return s}
+const mkq=(s,q,correct,wrongs,x,extra={})=>{const o=shuffle([correct,...wrongs]);return{s,q,o,c:o.indexOf(correct),x,...extra}};
+const nums=(ans,cands)=>{const w=[];cands.forEach(v=>{if(v>0&&v!==ans&&!w.includes(v)&&w.length<3)w.push(v)});let k=1;while(w.length<3){const v=ans+(k%2?1:-1)*10*Math.ceil(k/2)*3;if(v>0&&v!==ans&&!w.includes(v))w.push(v);k++}return w};
+const CLEN={'T恤':'T-shirt','西裝':'suit','棉襖':'padded coat','洋裝':'dress','旗袍':'qipao','褲子':'pants','鞋子':'shoes','帽子':'hat'};
+const PLEN={'廚房':'kitchen','浴室':'bathroom','冰箱':'refrigerator','游泳池':'swimming pool','花園':'garden','樹':'tree','陽台':'balcony'};
+const COLEN={};COLORS.forEach(r=>COLEN[r[0]]=plain(r[2]));
+const DIRS=[['旁邊','next to'],['對面','across from'],['前面','in front of'],['後面','behind'],['左邊','to the left of'],['右邊','to the right of']];
+const CLS=[['T恤','件'],['旗袍','件'],['洋裝','件'],['棉襖','件'],['西裝','套'],['褲子','條'],['鞋子','雙'],['帽子','頂']];
+const FOODS=['水餃','鍋貼','比薩','漢堡','炒飯','炒麵','咕咾肉','壽司'],DRINKS=['熱茶','冰茶','豆漿','米漿','果汁','可樂','汽水'];
+const FRU=[['葡萄','斤','grapes'],['蘋果','斤','apples'],['橘子','斤','oranges'],['草莓','盒','strawberries'],['荔枝','斤','lychees'],['香蕉','串','bananas']];
+function near(it){const pe=plain(it.e),ds=[];for(const v of [...shuffle(VOC.filter(v=>v.g===it.g)),...shuffle(VOC.filter(v=>v.t===it.t&&v.g!==it.g)),...shuffle(VOC.filter(v=>v.t!==it.t&&v.t!=='mw'))]){if(ds.length===3)break;if(v.h!==it.h&&plain(v.e)!==pe&&!ds.some(d=>d.h===v.h||plain(d.e)===plain(v.e)))ds.push(v)}return ds}
+function pickWord(used){const it=pick(VOC.filter(v=>v.t!=='mw'&&!used.has(v.h)));used.add(it.h);return it}
+/* part A */
+function tVocab(used){const it=pickWord(used),ds=near(it),x=`${it.h} ${it.p} = ${it.e}.`;return rnd(2)?mkq('v',`「${it.h}」 means…`,plain(it.e),ds.map(d=>plain(d.e)),x):mkq('v',`Which word means “${plain(it.e)}”?`,it.h,ds.map(d=>d.h),x)}
+const MWQ=[['T恤','件',['件']],['旗袍','件',['件']],['洋裝','件',['件']],['棉襖','件',['件']],['西裝','套',['套','件']],['褲子','條',['條']],['魚','條',['條','盤']],['油條','條',['條','份','個']],['鞋子','雙',['雙']],['筷子','雙',['雙']],['帽子','頂',['頂','個']],['葡萄','串',['串','斤','盒','袋','箱','份']],['香蕉','串',['串','斤','袋','箱','個','份']],['花','束',['束','個']],['豆漿','杯',['杯','瓶','份']],['冰茶','杯',['杯','瓶','份']],['可樂','瓶',['瓶','杯','罐','箱','份']],['鍋貼','盤',['盤','份','個']],['炒飯','盤',['盤','碗','份']],['蛋餅','份',['份','個','盤']],['飯糰','個',['個','份']],['漢堡','個',['個','份']]];
+const MWP=['件','條','雙','頂','串','束','杯','盤','份','個','套','斤','瓶','箱'];
+function tMW(used){const [n,m,ok]=pick(MWQ.filter(r=>!used.has('mw'+r[0])));used.add('mw'+n);return mkq('v',`一＿＿${n}`,m,shuffle(MWP.filter(x=>!ok.includes(x))).slice(0,3),`${n} is counted with ${m}: 一${m}${n}.`)}
+/* part B */
+const DRK=[['豆漿','soy milk'],['米漿','rice milk'],['冰茶','iced tea'],['果汁','juice']],SUG=[['正常','normal sugar'],['半糖','half sugar'],['少糖','less sugar'],['無糖','no sugar']];
+function lSugar(){const [d,de]=pick(DRK),[s1,se]=pick(SUG),ice=rnd(2),lab=(e,i)=>`${e}, ${i?'no ice':'with ice'}`,oth=shuffle(SUG.filter(x=>x[0]!==s1));
+return mkq('l',`How does the customer want the ${de}?`,lab(se,ice),[lab(se,1-ice),lab(oth[0][1],ice),lab(oth[1][1],1-ice)],`${s1} = ${se}${ice?'; 去冰 = no ice':'; no 去冰, so with ice'}.`,{a:`老闆，我要一個飯糰和一杯${d}，${d}要${s1}${ice?'、去冰':''}。`})}
+function lFruit(){const [f,u]=pick(FRU),p=pick([40,50,60,80,90,100,120]),n=pick([2,3]),ans=p*n;
+return mkq('l','How much does the customer pay?',ans+' 塊',nums(ans,[p,p*(n+1),ans+20]).map(v=>v+' 塊'),`一${u}${p}塊 × ${n} = ${ans} 塊.`,{a:`老闆，${f}怎麼賣？一${u}${zh(p)}塊。好，我要${NUM[n]}${u}。`})}
+function lChange(){const T=10*(12+rnd(78)),paid=[200,500,1000].find(v=>v>T),ch=paid-T;
+return mkq('l','How much change does the customer get?',ch+' 塊',nums(ch,[T,paid,ch+50,ch-50]).map(v=>v+' 塊'),`找你${zh(ch)}塊 = ${ch} in change (${paid} − ${T}).`,{a:`一共${zh(T)}塊。給你${zh(paid)}塊。找你${zh(ch)}塊，謝謝！`})}
+const DEALIT=[['書包','個','backpack',[600,800,1000,1200]],['帽子','頂','hat',[300,400,500,600]],['T恤','件','T-shirt',[200,300,400,500]],['鞋子','雙','pair of shoes',[800,1000,1200,1600]],['漢堡','個','hamburger',[60,80,100,120]],['冰淇淋','個','ice cream',[40,60,80,100]]];
+function lDeal(){const [it,m,e,ps]=pick(DEALIT),P=pick(ps),step=P>=200?100:20;
+if(rnd(2))return mkq('l',`How much is the ${e} today?`,P/2+' 塊',nums(P/2,[P,P*2,P/2+step]).map(v=>v+' 塊'),`半價 = half price: ${P} ÷ 2 = ${P/2}.`,{a:`這${m}${it}${zh(P)}塊，今天半價。`});
+return mkq('l','The customer gets two. How much do they pay?',P+' 塊',nums(P,[P*2,P/2,P*2+step]).map(v=>v+' 塊'),`買一送一 = buy one, get one free, so two cost ${P}.`,{a:`這${m}${it}${zh(P)}塊，今天買一送一。我要兩${m}。`})}
+function lColor(){const cs=shuffle(CN).slice(0,4),dr=!rnd(3),top=dr?pick(['洋裝','旗袍']):pick(TOPS);
+const items=dr?[[top,'件',cs[0]],['鞋子','雙',cs[1]],['帽子','頂',cs[2]]]:[[top,'件',cs[0]],['褲子','條',cs[1]],['帽子','頂',cs[2]]];
+const a=dr?`我明天穿一件${cs[0]}的${top}和一雙${cs[1]}的鞋子，還要戴一頂${cs[2]}的帽子。`:`我明天穿一件${cs[0]}的${top}和一條${cs[1]}的褲子，還要戴一頂${cs[2]}的帽子。`;
+const k=rnd(3),[it,m,c]=items[k],pl=it==='褲子'||it==='鞋子';
+return mkq('l',`What color ${pl?'are':'is'} the ${CLEN[it]}?`,COLEN[c],cs.filter(x=>x!==c).map(x=>COLEN[x]),`一${m}${c}的${it} = ${COLEN[c]} ${CLEN[it]}.`,{a})}
+const PAIRSL=[['廚房','浴室'],['浴室','廚房'],['樹','游泳池'],['游泳池','樹'],['花園','樹'],['樹','花園'],['游泳池','花園'],['花園','游泳池']];
+const CLAUSE=[['陽台在二樓','on the 2nd floor','陽台'],['冰箱在廚房裡','in the kitchen','冰箱'],['游泳池在後院裡','in the backyard','游泳池'],['花園在前院裡','in the front yard','花園']];
+function lPlace(){const [A,B]=pick(PAIRSL),di=rnd(DIRS.length),[dz,de]=DIRS[di],od=DIRS[(di+1+rnd(DIRS.length-1))%DIRS.length];
+const cl=pick(CLAUSE.filter(c=>!c[0].includes(A)&&!c[0].includes(B))),C=pick(Object.keys(PLEN).filter(x=>x!==A&&x!==B&&x!==cl[2]));
+const ans=`${de} the ${PLEN[B]}`;
+return mkq('l',`Where is the ${PLEN[A]}?`,ans,[`${od[1]} the ${PLEN[B]}`,`${de} the ${PLEN[C]}`,cl[1]],`${A}在${B}的${dz} = the ${PLEN[A]} is ${ans}.`,{a:`我家的${A}在${B}的${dz}，${cl[0]}。`})}
+const OPN=[['中式早餐','西式早餐','好吃','Chinese-style breakfast','Western-style breakfast'],['米漿','豆漿','好喝','rice milk','soy milk'],['熱茶','冰茶','好喝','hot tea','iced tea'],['水餃','鍋貼','好吃','boiled dumplings','pot stickers'],['比薩','漢堡','好吃','pizza','hamburgers'],['飯糰','蛋餅','好吃','rice rolls','egg pancakes']];
+function lOpinion(){let [a,b,adj,ae,be]=pick(OPN);if(rnd(2))[a,b,ae,be]=[b,a,be,ae];
+return mkq('l','What does the speaker think?',`The speaker prefers ${ae}.`,[`The speaker prefers ${be}.`,'The speaker doesn’t like either one.','The speaker thinks both are too expensive.'],`我覺得${a}比較${adj} = I think ${ae} taste${/s$/.test(ae)?'':'s'} better.`,{a:`${a}和${b}都不錯，可是我覺得${a}比較${adj}。`})}
+function lWord(used){const it=pickWord(used);return mkq('l','Which word did you hear?',plain(it.e),near(it).map(d=>plain(d.e)),`${it.h} ${it.p} = ${it.e}.`,{a:it.h})}
+/* part C */
+function whoText(D){const subj=pick(['這個人','我的朋友','我的同學']),wear=D.filter(i=>['top','bottom','dress','shoes'].includes(i.k)).map(phr),acc=D.filter(i=>i.k==='hat').map(phr);let t=`${subj}穿著${joinZh(wear)}`;if(acc.length)t+=`，還戴著${joinZh(acc)}`;if(D.some(i=>i.k==='nohat'))t+='，可是沒戴帽子';return t+'。'}
+function describe(ppl,idx){const p=ppl[idx],all=itemsOf(p),D=all.filter(i=>['top','bottom','dress','hat'].includes(i.k)),uniq=()=>ppl.every((q,j)=>j===idx||!D.every(i=>has(q,i)));
+if(!uniq())D.push(all.find(i=>i.k==='shoes'));if(!uniq()&&!p.hat)D.push({k:'nohat'});if(!uniq())return null;
+return{text:whoText(D),c:idx,x:`It’s ${'ABCDE'[idx]}. `+ppl.map((q,j)=>j===idx?'':`${'ABCDE'[j]} ${reason(q,D.find(it=>!has(q,it)))}`).filter(Boolean).join('; ')+'.'}}
+function rPicture(){for(let t=0;t<50;t++){const g=genWho();if(!g)continue;const ds=[{text:g.text,x:g.x,c:g.c}];for(const i of shuffle([0,1,2,3,4].filter(i=>i!==g.c))){if(ds.length===3)break;const d=describe(g.ppl,i);if(d)ds.push(d)}if(ds.length<3)continue;
+return{pas:{who:true,t:'他們穿什麼？',ppl:g.ppl,g:'穿著 chuānzhe: wearing (clothes, shoes) · 戴著 dàizhe: wearing (hats) · 同學 tóngxué: classmate'},qs:ds.map(d=>({s:'r',q:`${d.text} Which person is it?`,o:['Person A','Person B','Person C','Person D','Person E'],c:d.c,x:d.x}))}}}
+function rHome(){
+const type=pick([['洋房','一棟洋房','a house'],['公寓','一棟大樓裡的公寓','an apartment']]),house=type[0]==='洋房';
+const ACR=[['社區大學','a community college'],['市場','a market'],['百貨公司','a department store'],['早餐店','a breakfast shop']],across=pick(ACR);
+const baths=pick([1,2]),floor=pick(['一樓','二樓']),di=rnd(DIRS.length),[dz,de]=DIRS[di];
+const back=pick([['游泳池','a swimming pool'],['花園','a garden']]),front=back[0]==='游泳池'?['花園','a garden']:['樹','a tree'];
+let x=`我家在加州海沃，是${type[1]}。我家對面是一個${across[0]}。我家${baths===1?'只有一個':'有兩個'}浴室，浴室在廚房的${dz}，冰箱在廚房裡。我的房間在${floor}，房間外面有一個陽台。`;
+if(house)x+=`洋房前面是前院，前院裡有一個${front[0]}。洋房後面是後院，後院裡有一個${back[0]}。`;
+const facts=[[`The home has ${baths===1?'only one bathroom':'two bathrooms'}.`,`The home has ${baths===1?'two bathrooms':'only one bathroom'}.`],[`The writer’s room is on the ${floor==='一樓'?'1st':'2nd'} floor.`,`The writer’s room is on the ${floor==='一樓'?'2nd':'1st'} floor.`],[`The home is ${type[2]}.`,`The home is ${house?'an apartment':'a house'}.`],['The refrigerator is in the kitchen.','The refrigerator is in the bathroom.']];
+const tf=shuffle(facts),od=shuffle(DIRS.filter((_,k)=>k!==di)).slice(0,2);
+const Q4=[
+mkq('r','What is across from the home?',across[1],ACR.filter(a=>a!==across).map(a=>a[1]),`我家對面是一個${across[0]}.`),
+mkq('r','Where is the bathroom?',`${de} the kitchen`,[`${od[0][1]} the kitchen`,`${od[1][1]} the kitchen`,'upstairs, next to the balcony'],`浴室在廚房的${dz} = the bathroom is ${de} the kitchen.`),
+mkq('r','Which is true?',tf[0][0],tf.slice(1).map(f=>f[1]),`${tf[0][0]} The others are false: ${tf.slice(1).map(f=>f[0]).join(' ')}`),
+house?mkq('r','What is in the backyard?',back[1],[front[1],'a balcony','a refrigerator'],`後院裡有一個${back[0]}. The ${PLEN[front[0]]} is in the FRONT yard.`):mkq('r','What is outside the writer’s room?',`a balcony`,['a swimming pool','a garden','a kitchen'],'房間外面有一個陽台 = there’s a balcony outside the room.')];
+return{pas:{t:'我的家',x,g:'棟 dòng: MW for buildings · 房間 fángjiān: room'},qs:Q4.map(q=>({...q,s:'r'}))}}
+function rMarket(){
+const [nm,np]=pick([['小美','她'],['小明','他'],['小文','她']]),[pp,pr]=pick([['媽媽','她'],['爸爸','他'],['姐姐','她'],['哥哥','他']]);
+const ppE={'媽媽':'Mom','爸爸':'Dad','姐姐':`${np==='他'?'his':'her'} big sister`,'哥哥':`${np==='他'?'his':'her'} big brother`}[pp];
+const they=np==='她'&&pr==='她'?'她們':'他們';
+const f1=pick(['飯糰','燒餅','三明治']),DR=[['米漿','rice milk'],['豆漿','soy milk'],['冰茶','iced tea']],dr=pick(DR);
+const f2=pick([['蛋餅','份'],['鐵板麵','份'],['饅頭','個']]),dr2=pick([['熱豆漿','hot soy milk'],['熱茶','hot tea'],['果汁','juice']].filter(d=>!d[0].includes(dr[0])));
+const CMP=[['太甜了','It was too sweet.','無糖'],['冰塊太多了','It had too much ice.','去冰']],cmp=pick(CMP);
+const fr1=pick([['葡萄','grapes'],['荔枝','lychees'],['蘋果','apples']]),fr2=pick([['草莓','strawberries'],['橘子','oranges'],['香蕉','bananas']].filter(f=>f[0]!==fr1[0]));
+const p1=pick([120,150,180]),p2=pick([80,100,120,150]),deal=pick(['bogo','half']),cost=p2,paid=[200,500].find(v=>v>cost);
+const x=`星期六早上，${nm}跟${pp}去家附近的早餐店吃早餐。${nm}點了一個${f1}和一杯${dr[0]}，${pp}要了一${f2[1]}${f2[0]}和一杯${dr2[0]}。${nm}覺得${dr[0]}${cmp[0]}，所以${np}說下次要${cmp[2]}的。吃完早餐以後，${they}去市場買水果。${fr1[0]}一斤${zh(p1)}塊，${nm}覺得太貴了。老闆說：「${fr2[0]}今天${deal==='bogo'?'買一送一':'半價'}！」${pp}就買了兩盒${fr2[0]}，一盒${zh(p2)}塊。${pp}給了老闆${zh(paid)}塊，老闆找了${pr}${zh(paid-cost)}塊。`;
+const why=deal==='bogo'?'They were buy one, get one free.':'They were half price.';
+const Q5=[
+mkq('r',`What did ${nm} drink?`,dr[1],[dr2[1],...shuffle(['milk','cola','soda','water'])].slice(0,3),`${nm}點了一個${f1}和一杯${dr[0]}. The ${dr2[1]} was ${ppE}’s.`),
+mkq('r',`What did ${nm} think of the drink?`,cmp[1],[CMP.find(c=>c!==cmp)[1],'It was too expensive.','It wasn’t sweet enough.'],`${nm}覺得${dr[0]}${cmp[0]}, so next time ${cmp[2]==='無糖'?'no sugar (無糖)':'no ice (去冰)'}.`),
+mkq('r',`Why did ${ppE} buy two boxes of ${fr2[1]}?`,why,[deal==='bogo'?'They were half price.':'They were buy one, get one free.','They were the member price.',`${nm} doesn’t like ${fr1[1]}.`],`老闆說：「${fr2[0]}今天${deal==='bogo'?'買一送一':'半價'}！」`),
+mkq('r',`How much did the two boxes of ${fr2[1]} cost?`,cost+' 塊',nums(cost,[p2*2,p2/2,paid]).map(v=>v+' 塊'),deal==='bogo'?`Two boxes at ${p2} each, but 買一送一 means paying for one: ${cost}.`:`Two boxes at ${p2} each, half price: ${p2*2} ÷ 2 = ${cost}.`),
+mkq('r','How much change did they get?',(paid-cost)+' 塊',nums(paid-cost,[paid,cost,paid-cost+50]).map(v=>v+' 塊'),`${paid} − ${cost} = ${paid-cost}.`)];
+return{pas:{t:`${nm}的星期六`,x,g:'附近 fùjìn: nearby · 以後 yǐhòu: after · 下次 xià cì: next time · 就 jiù: then · 盒 hé: box'},qs:shuffle(Q5).slice(0,4).map(q=>({...q,s:'r'}))}}
+/* part D */
+const SPG=[
+()=>{const [a,b]=shuffle(DRINKS).slice(0,2);return mkq('p',`你要${a}＿＿${b}？`,'還是',['都可以','所以','和'],'A choice question uses 還是. 都可以 answers “either is fine.”')},
+()=>{const [it,m]=pick(CLS),adj=pick(['貴','便宜','寬','窄','好看']),d=`這${m}${it}`,t=`那${m}`;return mkq('p','Which sentence is correct?',`${d}比${t}${adj}一點兒。`,[`${d}比${t}很${adj}。`,`${d}很比${t}${adj}。`,`${d}比${t}有一點兒${adj}。`],'No 很 after 比. Put 一點兒 or 多了 after the adjective.')},
+()=>{const [it,m]=pick(CLS),[a,b]=pick([['寬','窄'],['窄','寬'],['貴','便宜'],['深','淺'],['淺','深']]),col=a==='深'||a==='淺';return mkq('p',`這${m}${it}${col?'的顏色':''}＿＿，有沒有${b}一點兒的？`,`有一點兒${a}`,[`${a}一點兒`,`一點兒${a}`,`很${a}一點兒`],'Complaining: 有一點兒 + adj. Comparing or asking: adj + 一點兒.')},
+()=>{const [it,m]=pick(CLS.filter(c=>c[1]!=='套')),w=pick(['件','條','雙','頂'].filter(x=>x!==m));return mkq('p',`我買了＿＿${it}。`,`兩${m}`,[`二${m}`,`兩${w}`,`二${w}`],`Before a measure word, two is 兩. ${it} is counted with ${m}.`)},
+()=>{const [it,m]=pick(CLS),[a,b]=pick([['便宜','好看'],['新','便宜'],['好看','便宜']]);return mkq('p',`這${m}${it}＿＿${a}＿＿${b}。`,'又…又…',['先…再…','還是…還是…','都…都…'],'又…又… = both … and ….')},
+()=>{const [st,want]=pick([['渴','想喝一杯冰水'],['渴','想喝一瓶汽水'],['餓','想吃一盤炒飯'],['餓','想吃兩個飯糰']]);return mkq('p',`我很${st}，＿＿${want}。`,'所以',['還是','怎麼樣','只有'],'…，所以… = …, so ….')},
+()=>{if(rnd(2)){const [it]=pick(CLS);return mkq('p',`你昨天買${it}了嗎？ 我＿＿。`,'沒買',['不買了','沒買了','不買'],'Didn’t do it = 沒 + verb, with no 了.')}const f=pick(['早餐','飯糰','蛋餅']);return mkq('p',`你吃${f}了嗎？ 我還＿＿。`,'沒吃',['不吃','沒吃了','不吃了'],'Not yet = 還沒 + verb, with no 了.')},
+()=>{const [pl,th]=pick([['後院','一個游泳池'],['前院','一個花園'],['廚房','一個冰箱']]);return mkq('p',`${pl}裡＿＿${th}。`,'有',['在','是','到'],'Place + 有 + thing: there is … in the ….')},
+()=>{const [th,pl]=pick([['冰箱','廚房'],['游泳池','後院'],['花園','前院'],['我的書包','房間']]);return mkq('p',`${th}＿＿${pl}裡。`,'在',['有','是','往'],'Thing + 在 + place: the … is in the ….')},
+()=>mkq('p',`我們去吃${pick(FOODS)}，＿＿？`,'怎麼樣',['還是','什麼','都可以'],'…，怎麼樣？ makes a suggestion: how about …?'),
+()=>{if(rnd(2))return mkq('p',`這杯${pick(['豆漿','米漿','果汁','冰茶','熱茶'])}很＿＿。`,'好喝',['好吃','好看','好像'],'好喝 is for drinks; 好吃 is for food.');const [f,m]=pick([['飯糰','個'],['漢堡','個'],['燒餅','個'],['炒飯','盤'],['鍋貼','盤']]);return mkq('p',`這${m}${f}很＿＿。`,'好吃',['好喝','好看','好像'],'好吃 is for food; 好喝 is for drinks.')},
+()=>{const c=pick(CN);if(rnd(2))return mkq('p',`她＿＿著一頂${c}的帽子。`,'戴',['穿','配','做'],'Hats take 戴.');const [it,m]=pick(CLS.filter(x=>x[0]!=='帽子'));return mkq('p',`他＿＿著一${m}${c}的${it}。`,'穿',['戴','配','做'],'Clothes and shoes take 穿.')},
+()=>{const [f,u]=pick(FRU);return mkq('p',`老闆，${f}＿＿？ 一${u}${zh(pick([40,50,60,80,100,120]))}塊。`,'怎麼賣',['什麼賣','賣怎麼','幾賣'],'怎麼賣 asks the price per unit.')},
+()=>{const [it,m]=pick(CLS);return mkq('p',`你＿＿這${m}${it}怎麼樣？`,'覺得',['知道','看到','拿'],'覺得 = to think (an opinion). 你覺得怎麼樣？ = What do you think?')},
+()=>{const [c1,c2]=shuffle(CN).slice(0,2);return mkq('p',`${c1}的T恤＿＿${c2}的褲子很好看。`,'配',['穿','戴','做'],'A 配 B = A goes with B.')}];
+/* build */
+function buildTest(){
+const used=new Set(),qs=[],pas={};let pid=0;
+const va=[];for(let i=0;i<9;i++)va.push(tVocab(used));for(let i=0;i<3;i++)va.push(tMW(used));
+const oseen=new Set();while(va.length<15){const o=genOdd(),k=[...o.o].sort().join();if(oseen.has(k))continue;oseen.add(k);va.push({s:'v',q:'Odd one out: which one doesn’t belong?',o:o.o,c:o.c,x:o.x})}
+qs.push(...shuffle(va));
+qs.push(...shuffle([lSugar,lFruit,lChange,lDeal,lColor,lPlace,lOpinion,()=>lWord(used)]).map(f=>f()));
+const menus=[];for(let i=0;i<4;i++){const m=genMenu();menus.push({pas:{menu:true,t:`點菜 ${i+1}`,x:m.passage,g:'Use the menu above.'},qs:[{s:'r',q:m.q,o:m.o,c:m.c,x:m.x}]})}
+shuffle([[rHome()],[rMarket()],[rPicture()],menus]).flat().forEach(g=>{const id='p'+(pid++);pas[id]=g.pas;g.qs.forEach(q=>qs.push({...q,pas:id}))});
+qs.push(...shuffle(SPG).slice(0,12).map(f=>f()));
+return{qs,pas,ans:{}}}
+let TEST=load('zh2.test6',null),graded=false;
+if(!TEST||!Array.isArray(TEST.qs)||TEST.qs.length!==50||!TEST.pas)TEST=buildTest();
+const saveT=()=>save('zh2.test6',TEST);saveT();
+function prog(){const n=Object.keys(TEST.ans).length;$('#t-prog').textContent=`${n} of ${TEST.qs.length} answered`}
+function renderTest(){
+let h='',part='';const seen={};
+TEST.qs.forEach((q,i)=>{
+if(q.s!==part){if(part)h+='</div>';part=q.s;h+=`<div class="part"><h3>${PART[q.s]}<span>${TEST.qs.filter(x=>x.s===q.s).length} questions</span></h3>`+(q.s==='l'?'<p class="vs" id="vs"></p>':'')}
+if(q.pas&&!seen[q.pas]){seen[q.pas]=1;const p=TEST.pas[q.pas];
+if(p.who)h+=`<div class="pas"><h4 class="zh">${esc(p.t)}</h4>${sceneHTML(p.ppl,false)}<p class="gl">${esc(p.g)}</p></div>`;
+else{if(p.menu&&!seen.menu){seen.menu=1;h+=`<div style="margin-top:14px">${menuHTML()}</div>`}h+=`<div class="pas"><h4 class="zh">${esc(p.t)}<button class="pill" data-say="${esc(p.x)}">▶ Hear it</button></h4><p class="zh">${esc(p.x)}</p><p class="gl">${esc(p.g)}</p></div>`}}
+h+=`<div class="q" id="q${i}"><div class="qn">${i+1}</div><div><p class="qp">${esc(q.q)}</p>`+(q.a?`<div class="aud"><button class="pill" data-say="${esc(q.a)}">▶ Play</button><button class="pill" data-say="${esc(q.a)}" data-rate=".6">Slow</button><details><summary>Show script</summary><span class="zh">${esc(q.a)}</span></details></div>`:'')+`<div class="opts2">${q.o.map((t,j)=>`<button class="opt${TEST.ans[i]===j?' on':''}" data-q="${i}" data-j="${j}"><span class="bub">${'ABCDE'[j]}</span><span class="ot">${esc(t)}</span></button>`).join('')}</div><p class="ex" hidden>${esc(q.x)}</p></div></div>`;
+});
+$('#t-body').innerHTML=h+'</div>';vstat();prog();
+}
+function pickOpt(i,j){if(graded)return;TEST.ans[i]=j;saveT();document.querySelectorAll(`#q${i} .opt`).forEach((b,k)=>b.classList.toggle('on',k===j));prog()}
+function grade(){
+graded=true;const tally={v:[0,0],l:[0,0],r:[0,0],p:[0,0]},miss=[];
+TEST.qs.forEach((q,i)=>{const el=$('#q'+i),a=TEST.ans[i];tally[q.s][1]++;
+el.querySelectorAll('.opt').forEach((b,k)=>{b.classList.toggle('right',k===q.c);b.classList.toggle('wrong',k===a&&a!==q.c)});
+el.classList.toggle('skip',a===undefined);el.querySelector('.ex').hidden=false;
+if(a===q.c)tally[q.s][0]++;else miss.push(i)});
+const pts=(TEST.qs.length-miss.length)*100/TEST.qs.length;
+$('#t-big').innerHTML=`${+pts.toFixed(1)}<small> / 100</small>`;
+$('#t-parts').innerHTML=Object.keys(tally).map(k=>{const[a,b]=tally[k];return`<div class="pr"><span>${PART[k].split(' · ')[1]}</span><span class="meter"><i style="width:${a/b*100}%"></i></span><b>${a} / ${b}</b></div>`}).join('');
+$('#t-miss').innerHTML=(miss.length?'Go back to: '+miss.map(i=>`<button data-jump="${i}">${i+1}</button>`).join(''):'A perfect sheet. 考試加油！')+' <button class="primary" id="t-again" style="min-width:0;border-radius:12px;color:#fff;background:var(--redbg);border-color:var(--redbg);padding:0 16px">New test</button>';
+$('#t-score').hidden=false;$('#t-score').scrollIntoView({behavior:'smooth',block:'center'});
+$('#t-grade').textContent='Graded';$('#t-grade').disabled=true;
+}
+function clearT(){TEST=buildTest();saveT();graded=false;$('#t-score').hidden=true;$('#t-grade').textContent='Grade my sheet';$('#t-grade').disabled=false;renderTest();const top=$('#v-test');if(top)top.scrollIntoView({behavior:'smooth',block:'start'})}
+$('#t-grade').addEventListener('click',grade);
+$('#t-clear').addEventListener('click',clearT);
+$('#t-miss').addEventListener('click',e=>{if(e.target.closest('#t-again')){clearT();return}const b=e.target.closest('[data-jump]');if(b)$('#q'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'center'})});
+renderTest();
+
 
 /* shared clicks */
 document.addEventListener('click',e=>{
