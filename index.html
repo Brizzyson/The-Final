@@ -516,8 +516,8 @@ button.fig:hover{background:#fff}
 </style>
 <div class="thead">
 <div><h2 class="zh">模擬考 <span class="en" style="font-family:Figtree,sans-serif;font-size:.5em;color:var(--mut);font-weight:600">Practice scantron</span></h2>
-<p>50 questions, 2 points each, in the same four parts as your exam: odd-one-out in vocabulary, and menu math and a who-is-it picture in reading. Fill in a bubble for each, then grade the sheet to see what you missed and why.</p></div>
-<div class="btns"><span class="prog" id="t-prog"></span><button class="ghost" id="t-clear">Clear sheet</button><button class="primary" id="t-grade">Grade my sheet</button></div>
+<p>50 questions, 2 points each, in the same four parts as your exam: odd-one-out in vocabulary, and menu math and a who-is-it picture in reading. Fill in a bubble for each, then grade the sheet to see what you missed and why. Every new test shuffles the questions, the answer letters and the people in the picture.</p></div>
+<div class="btns"><span class="prog" id="t-prog"></span><button class="ghost" id="t-clear">New shuffled test</button><button class="primary" id="t-grade">Grade my sheet</button></div>
 </div>
 <div class="score" id="t-score" hidden><div class="big" id="t-big"></div><div class="parts" id="t-parts"></div><p class="missed" id="t-miss"></p></div>
 <div id="t-body" class="mix"></div>
@@ -753,13 +753,12 @@ const COLORS=rows(`紅色|hóngsè|red|#d62828
 白色|báisè|white|#ffffff
 灰色|huīsè|gray|#8d8d8d
 金色|jīnsè|gold|#d4a72c
-銀色|yínsè|silver|#c0c4c8
 深藍色|shēnlánsè|navy, dark blue|#1b2a4e
 淺綠色|qiǎnlǜsè|light green|#a7e3b5`);
 
 const MW=[
 ['Clothes (your cards)',`件|jiàn|clothing: T恤, 西裝, 旗袍, 棉襖, 洋裝; also matters|一件T恤・一件旗袍
-條|tiáo|long, thin things: pants, fish|一條褲子・一條魚
+條|tiáo|long, thin things: pants, fish, 油條|一條褲子・一條魚・一條油條
 雙|shuāng|pairs: shoes, chopsticks|一雙鞋子・一雙筷子
 頂|dǐng|hats|一頂帽子
 套|tào|a set, a suit|一套西裝`],
@@ -779,8 +778,7 @@ const MW=[
 ['Food · core',`個|gè|general: people, buns, burgers|一個飯糰・一個漢堡
 杯|bēi|a cup or glass of|一杯豆漿・一杯冰茶
 碗|wǎn|a bowl of|一碗水餃・一碗飯
-盤|pán|a plate of|一盤炒飯・一盤鍋貼
-根|gēn|stick-shaped things|一根油條・一根吸管`]];
+盤|pán|a plate of|一盤炒飯・一盤鍋貼`]];
 
 const DLG={
 food:[
@@ -800,7 +798,7 @@ breakfast:[
 ['老闆','好。還要什麼嗎？','Hǎo. Hái yào shénme ma?','OK. Anything else?'],
 ['客人','再一個荷包蛋。一共多少錢？','Zài yí ge hébāodàn. Yígòng duōshǎo qián?','One fried egg too. How much altogether?'],
 ['老闆','一共九十塊。要袋子嗎？','Yígòng jiǔshí kuài. Yào dàizi ma?','90 altogether. Do you need a bag?'],
-['客人','不用，我有環保袋。可以給我一根吸管嗎？','Búyòng, wǒ yǒu huánbǎodài. Kěyǐ gěi wǒ yì gēn xīguǎn ma?','No need, I have a reusable bag. Could I have a straw?'],
+['客人','不用，我有環保袋。可以給我吸管嗎？','Búyòng, wǒ yǒu huánbǎodài. Kěyǐ gěi wǒ xīguǎn ma?','No need, I have a reusable bag. Could I have a straw?'],
 ['老闆','好。','Hǎo.','Sure.'],
 ['客人','給你一百塊。','Gěi nǐ yìbǎi kuài.','Here’s 100.'],
 ['老闆','找你十塊。謝謝！','Zhǎo nǐ shí kuài. Xièxie!','Here’s 10 change. Thanks!']],
@@ -874,7 +872,7 @@ const PAS={
 A:{t:'小美的星期六',x:'星期六早上，小美跟媽媽去家附近的早餐店吃早餐。小美點了一個飯糰和一杯米漿，媽媽要了一份蛋餅和一杯熱豆漿。小美覺得米漿太甜了，所以她說下次要無糖的。吃完早餐以後，她們去市場買水果。葡萄一斤一百塊，小美覺得太貴了。老闆說：「草莓今天買一送一！」媽媽就買了兩盒草莓，一盒一百二十塊。媽媽給了老闆兩百塊，老闆找了她八十塊。',g:'附近 fùjìn: nearby · 以後 yǐhòu: after · 下次 xià cì: next time · 就 jiù: then'},
 B:{t:'我的家',x:'我家在加州海沃，是一棟洋房。我家對面是一個社區大學。我家只有一個浴室，浴室在廚房的旁邊，冰箱在廚房裡。我的房間在二樓，房間外面有一個陽台。洋房前面是前院，前院裡有一個小花園。洋房後面是後院，後院裡有一個游泳池，游泳池旁邊有兩棵樹。',g:'棟 dòng: MW for buildings · 房間 fángjiān: room · 棵 kē: MW for trees'},
 M1:{menu:true,t:'午飯',x:'今天中午，我跟哥哥去王家小吃店吃飯。我點了一盤鍋貼，哥哥點了一盤咕咾肉和一盤炒飯。我們都很渴，所以又要了兩杯冰茶。',g:'Use the menu above. 渴 kě: thirsty · 又 yòu: also, in addition'},
-M2:{menu:true,t:'早飯',x:'星期六早上，我們三個人去吃早餐。我們各要了一杯豆漿。我還要了兩根油條，媽媽要了一份蛋餅，爸爸要了一個燒餅。後來爸爸說他還很餓，又要了一個飯糰。',g:'Use the menu above. 各 gè: each · 後來 hòulái: later'}};
+M2:{menu:true,t:'早飯',x:'星期六早上，我們三個人去吃早餐。我們各要了一杯豆漿。我還要了兩條油條，媽媽要了一份蛋餅，爸爸要了一個燒餅。後來爸爸說他還很餓，又要了一個飯糰。',g:'Use the menu above. 各 gè: each · 後來 hòulái: later'}};
 
 PAS.W1={who:true,t:'他們穿什麼？',g:'穿著 chuānzhe: wearing (clothes, shoes) · 戴著 dàizhe: wearing (hats) · 同學 tóngxué: classmate',ppl:[
 {top:{t:'T恤',c:'紅色'},bottom:{t:'褲子',c:'黑色'},shoes:{t:'鞋子',c:'白色'},hat:'黑色',glasses:false,scarf:null,hair:{s:'short',c:'#222222'},skin:'#f2c9a0'},
@@ -941,7 +939,7 @@ const MENU=[
 冰淇淋|bīngqílín|個|50|ice cream`],
 ['早餐 Breakfast',`飯糰|fàntuán|個|40|rice roll
 燒餅|shāobing|個|30|sesame flatbread
-油條|yóutiáo|根|20|Chinese doughnut
+油條|yóutiáo|條|20|Chinese doughnut
 蛋餅|dànbǐng|份|40|egg pancake
 三明治|sānmíngzhì|個|50|sandwich
 鐵板麵|tiěbǎn miàn|份|70|teppanyaki noodles
@@ -1024,8 +1022,8 @@ const Q=[
 {s:'r',p:'M1',q:'They pay with 五百塊. How much change do they get?',o:['50 塊','80 塊','110 塊','140 塊'],c:1,x:'500 − 420 = 80.'},
 {s:'r',p:'M2',q:'How much did the whole breakfast cost?',o:['180 塊','200 塊','240 塊','270 塊'],c:2,x:'豆漿 30 × 3 (各 = one for each of the 3 people) + 油條 20 × 2 + 蛋餅 40 + 燒餅 30 + 飯糰 40 = 240. Forgetting 各 gives 180; forgetting the extra 飯糰 gives 200.'},
 {s:'r',p:'M2',q:'How much did Dad’s breakfast cost?',o:['30 塊','70 塊','100 塊','130 塊'],c:2,x:'Dad: 豆漿 30 + 燒餅 30 + 飯糰 40 = 100.'},
-{s:'r',p:'W1',q:'我的同學穿著一件綠色的旗袍和一雙黑色的鞋子。 Which person is it?',o:['Person A','Person B','Person C','Person D','Person E'],c:1,x:'B wears the 綠色的旗袍 and 黑色的鞋子. D wears a green 洋裝, not a 旗袍, with white shoes.'},
-{s:'r',p:'W1',q:'這個人穿著一件紅色的棉襖和一條黑色的褲子，還戴著一頂黑色的帽子。 Which person is it?',o:['Person A','Person B','Person C','Person D','Person E'],c:2,x:'C wears the 紅色的棉襖, 黑色的褲子 and 黑色的帽子. A has black pants and a black hat but a red T恤, not a 棉襖.'},
+{s:'r',p:'W1',q:'我的同學穿著一件綠色的旗袍和一雙黑色的鞋子。 Which person is it?',o:['Person A','Person B','Person C','Person D','Person E'],c:1,x:'{1} wears the 綠色的旗袍 and 黑色的鞋子. {3} wears a green 洋裝, not a 旗袍, with white shoes.'},
+{s:'r',p:'W1',q:'這個人穿著一件紅色的棉襖和一條黑色的褲子，還戴著一頂黑色的帽子。 Which person is it?',o:['Person A','Person B','Person C','Person D','Person E'],c:2,x:'{2} wears the 紅色的棉襖, 黑色的褲子 and 黑色的帽子. {0} has black pants and a black hat but a red T恤, not a 棉襖.'},
 {s:'p',q:'你要熱茶＿＿冰茶？',o:['都可以','還是','和','所以'],c:1,x:'A choice question uses 還是. 都可以 answers “either is fine.”'},
 {s:'p',q:'Which sentence is correct?',o:['這件比那件很貴。','這件很比那件貴。','這件比那件貴一點兒。','這件比那件有一點兒貴。'],c:2,x:'No 很 after 比. Put 一點兒 or 多了 after the adjective.'},
 {s:'p',q:'這套西裝＿＿，有沒有窄一點兒的？',o:['寬一點兒','有一點兒寬','一點兒寬','很寬一點兒'],c:1,x:'Complaining: 有一點兒 + adj. Comparing or asking: adj + 一點兒, as in 窄一點兒的.'},
@@ -1105,36 +1103,48 @@ build(false);
 
 /* practice test */
 const PART={v:'Part A · 詞彙 Vocabulary',l:'Part B · 聽力 Listening',r:'Part C · 閱讀 Reading',p:'Part D · 句型 Sentence patterns'};
-let ans=load('zh2.ans4',{}),graded=false;
-function prog(){const n=Object.keys(ans).length;$('#t-prog').textContent=`${n} of ${Q.length} answered`}
+function buildTest(){
+const perm=shuffle([0,1,2,3,4]),qs=[];
+['v','l','r','p'].forEach(part=>{
+const groups=[];Q.filter(q=>q.s===part).forEach(q=>{let g=q.p&&groups.find(g=>g.k===q.p);if(!g){g={k:q.p,qs:[]};groups.push(g)}g.qs.push(q)});
+shuffle(groups).forEach(g=>shuffle(g.qs).forEach(q=>{
+let o,c,x=q.x;
+if(q.p&&PAS[q.p].who){o=q.o;c=perm.indexOf(q.c);x=x.replace(/\{(\d)\}/g,(m,d)=>'ABCDE'[perm.indexOf(+d)])}
+else{const idx=shuffle(q.o.map((_,k)=>k));o=idx.map(k=>q.o[k]);c=idx.indexOf(q.c)}
+qs.push({s:q.s,p:q.p,a:q.a,q:q.q,o,c,x})}))});
+return{qs,perm,ans:{}}}
+let TEST=load('zh2.test5',null),graded=false;
+if(!TEST||!Array.isArray(TEST.qs)||TEST.qs.length!==Q.length||!Array.isArray(TEST.perm))TEST=buildTest();
+const saveT=()=>save('zh2.test5',TEST);saveT();
+function prog(){const n=Object.keys(TEST.ans).length;$('#t-prog').textContent=`${n} of ${TEST.qs.length} answered`}
 function renderTest(){
 let h='',part='';const seen={};
-Q.forEach((q,i)=>{
-if(q.s!==part){if(part)h+='</div>';part=q.s;h+=`<div class="part"><h3>${PART[q.s]}<span>${Q.filter(x=>x.s===q.s).length} questions</span></h3>`+(q.s==='l'?'<p class="vs" id="vs"></p>':'')}
-if(q.p&&!seen[q.p]&&PAS[q.p].who){seen[q.p]=1;const p=PAS[q.p];h+=`<div class="pas"><h4 class="zh">${esc(p.t)}</h4>${sceneHTML(p.ppl,false)}<p class="gl">${esc(p.g)}</p></div>`}
+TEST.qs.forEach((q,i)=>{
+if(q.s!==part){if(part)h+='</div>';part=q.s;h+=`<div class="part"><h3>${PART[q.s]}<span>${TEST.qs.filter(x=>x.s===q.s).length} questions</span></h3>`+(q.s==='l'?'<p class="vs" id="vs"></p>':'')}
+if(q.p&&!seen[q.p]&&PAS[q.p].who){seen[q.p]=1;const p=PAS[q.p];h+=`<div class="pas"><h4 class="zh">${esc(p.t)}</h4>${sceneHTML(TEST.perm.map(k=>p.ppl[k]),false)}<p class="gl">${esc(p.g)}</p></div>`}
 if(q.p&&!seen[q.p]){seen[q.p]=1;const p=PAS[q.p];if(p.menu&&!seen.menu){seen.menu=1;h+=`<div style="margin-top:14px">${menuHTML()}</div>`}h+=`<div class="pas"><h4 class="zh">${esc(p.t)}<button class="pill" data-say="${esc(p.x)}">▶ Hear it</button></h4><p class="zh">${esc(p.x)}</p><p class="gl">${esc(p.g)}</p></div>`}
-h+=`<div class="q" id="q${i}"><div class="qn">${i+1}</div><div><p class="qp">${esc(q.q)}</p>`+(q.a?`<div class="aud"><button class="pill" data-say="${esc(q.a)}">▶ Play</button><button class="pill" data-say="${esc(q.a)}" data-rate=".6">Slow</button><details><summary>Show script</summary><span class="zh">${esc(q.a)}</span></details></div>`:'')+`<div class="opts2">${q.o.map((t,j)=>`<button class="opt${ans[i]===j?' on':''}" data-q="${i}" data-j="${j}"><span class="bub">${'ABCDE'[j]}</span><span class="ot">${esc(t)}</span></button>`).join('')}</div><p class="ex" hidden>${esc(q.x)}</p></div></div>`;
+h+=`<div class="q" id="q${i}"><div class="qn">${i+1}</div><div><p class="qp">${esc(q.q)}</p>`+(q.a?`<div class="aud"><button class="pill" data-say="${esc(q.a)}">▶ Play</button><button class="pill" data-say="${esc(q.a)}" data-rate=".6">Slow</button><details><summary>Show script</summary><span class="zh">${esc(q.a)}</span></details></div>`:'')+`<div class="opts2">${q.o.map((t,j)=>`<button class="opt${TEST.ans[i]===j?' on':''}" data-q="${i}" data-j="${j}"><span class="bub">${'ABCDE'[j]}</span><span class="ot">${esc(t)}</span></button>`).join('')}</div><p class="ex" hidden>${esc(q.x)}</p></div></div>`;
 });
 $('#t-body').innerHTML=h+'</div>';vstat();prog();
 }
-function pickOpt(i,j){if(graded)return;ans[i]=j;save('zh2.ans4',ans);document.querySelectorAll(`#q${i} .opt`).forEach((b,k)=>b.classList.toggle('on',k===j));prog()}
+function pickOpt(i,j){if(graded)return;TEST.ans[i]=j;saveT();document.querySelectorAll(`#q${i} .opt`).forEach((b,k)=>b.classList.toggle('on',k===j));prog()}
 function grade(){
 graded=true;const tally={v:[0,0],l:[0,0],r:[0,0],p:[0,0]},miss=[];
-Q.forEach((q,i)=>{const el=$('#q'+i),a=ans[i];tally[q.s][1]++;
+TEST.qs.forEach((q,i)=>{const el=$('#q'+i),a=TEST.ans[i];tally[q.s][1]++;
 el.querySelectorAll('.opt').forEach((b,k)=>{b.classList.toggle('right',k===q.c);b.classList.toggle('wrong',k===a&&a!==q.c)});
 el.classList.toggle('skip',a===undefined);el.querySelector('.ex').hidden=false;
 if(a===q.c)tally[q.s][0]++;else miss.push(i)});
-const pts=(Q.length-miss.length)*100/Q.length;
+const pts=(TEST.qs.length-miss.length)*100/TEST.qs.length;
 $('#t-big').innerHTML=`${+pts.toFixed(1)}<small> / 100</small>`;
 $('#t-parts').innerHTML=Object.keys(tally).map(k=>{const[a,b]=tally[k];return`<div class="pr"><span>${PART[k].split(' · ')[1]}</span><span class="meter"><i style="width:${a/b*100}%"></i></span><b>${a} / ${b}</b></div>`}).join('');
-$('#t-miss').innerHTML=miss.length?'Go back to: '+miss.map(i=>`<button data-jump="${i}">${i+1}</button>`).join(''):'A perfect sheet. 考試加油！';
+$('#t-miss').innerHTML=(miss.length?'Go back to: '+miss.map(i=>`<button data-jump="${i}">${i+1}</button>`).join(''):'A perfect sheet. 考試加油！')+' <button class="primary" id="t-again" style="min-width:0;border-radius:12px;color:#fff;background:var(--redbg);border-color:var(--redbg);padding:0 16px">New shuffled test</button>';
 $('#t-score').hidden=false;$('#t-score').scrollIntoView({behavior:'smooth',block:'center'});
 $('#t-grade').textContent='Graded';$('#t-grade').disabled=true;
 }
-function clearT(){ans={};save('zh2.ans4',ans);graded=false;$('#t-score').hidden=true;$('#t-grade').textContent='Grade my sheet';$('#t-grade').disabled=false;renderTest()}
+function clearT(){TEST=buildTest();saveT();graded=false;$('#t-score').hidden=true;$('#t-grade').textContent='Grade my sheet';$('#t-grade').disabled=false;renderTest();const top=$('#v-test');if(top)top.scrollIntoView({behavior:'smooth',block:'start'})}
 $('#t-grade').addEventListener('click',grade);
 $('#t-clear').addEventListener('click',clearT);
-$('#t-miss').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)$('#q'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'center'})});
+$('#t-miss').addEventListener('click',e=>{if(e.target.closest('#t-again')){clearT();return}const b=e.target.closest('[data-jump]');if(b)$('#q'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'center'})});
 renderTest();
 
 /* drills */
