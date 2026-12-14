@@ -204,12 +204,12 @@ h1,h2,h3,h4{line-height:1.1;letter-spacing:-.01em;margin:0}
 <div class="duo" style="margin-top:0">
 <div>
 <p class="mix" style="margin:0 0 8px">You see five people and read one description. Check every item and cross out anyone who misses even one.</p>
-<button class="line" data-say="這個人穿著一件白色的T恤和一條藍色的褲子，還戴著一頂紅色的帽子和一副眼鏡，可是沒戴耳環。"><span class="zh">這個人穿著一件白色的T恤和一條藍色的褲子，還戴著一頂紅色的帽子和一副眼鏡，可是沒戴耳環。</span><span class="en">This person is wearing a white T-shirt and blue pants, plus a red hat and glasses, but no earrings.</span></button>
+<button class="line" data-say="這個人穿著一件白色的T恤和一條藍色的褲子，還戴著一頂紅色的帽子和眼鏡，可是沒戴耳環。"><span class="zh">這個人穿著一件白色的T恤和一條藍色的褲子，還戴著一頂紅色的帽子和眼鏡，可是沒戴耳環。</span><span class="en">This person is wearing a white T-shirt and blue pants, plus a red hat and glasses, but no earrings.</span></button>
 </div>
 <ul class="steps mix">
 <li><b>穿著 / 戴著 = is wearing.</b> Each item is number + measure word + color + 的 + item: 一件紅色的棉襖.</li>
 <li><b>Match the item and the color.</b> A red 棉襖 is not a red 西裝, and a green 旗袍 is not a green 洋裝.</li>
-<li><b>Accessories count too.</b> 還戴著一副耳罩 = also wearing earmuffs; 打著一條領帶 = wearing a tie; 可是沒戴眼鏡 = but no glasses.</li>
+<li><b>Accessories count too.</b> 還戴著耳罩 = also wearing earmuffs; 打著一條領帶 = wearing a tie; 可是沒戴眼鏡 = but no glasses.</li>
 <li><b>Expect a trap person</b> who matches everything except one detail. Practice in <a href="#drills">Drills</a>.</li>
 </ul>
 </div>
@@ -348,7 +348,7 @@ h1,h2,h3,h4{line-height:1.1;letter-spacing:-.01em;margin:0}
 <ol class="traps mix">
 <li><b>兩, not 二, before a measure word:</b> 兩件T恤、兩塊錢. But 十二、二十二 use 二.</li>
 <li><b>穿 vs 戴 vs 打:</b> 穿 clothes and shoes (T恤、西裝、褲子、鞋子). 戴 hats and accessories (帽子、耳環、眼鏡、手錶…). 打 a tie: 打領帶.</li>
-<li><b>副 for pairs of accessories:</b> 一副眼鏡、一副耳環、一副耳罩、一副手套. A watch is 一支手錶.</li>
+<li><b>Accessories just use 戴:</b> 戴眼鏡、戴耳環、戴耳罩、戴手錶、戴手套. No measure word needed: 他戴著黑色的手錶.</li>
 <li><b>件 vs 條 vs 雙 vs 頂:</b> 一件旗袍、一條褲子、一雙鞋子、一頂帽子. 一套西裝 is a whole suit.</li>
 <li><b>好吃 vs 好喝:</b> 好吃 for food (飯糰很好吃), 好喝 for drinks (米漿很好喝).</li>
 <li><b>還是 vs 都可以:</b> 還是 asks “A or B?” 都可以 answers “either is fine.”</li>
@@ -791,8 +791,6 @@ const MW=[
 條|tiáo|long, thin things: pants, fish, 油條, necklaces, scarves, ties|一條褲子・一條項鍊・一條油條
 雙|shuāng|pairs: shoes, chopsticks|一雙鞋子・一雙筷子
 頂|dǐng|hats|一頂帽子
-副|fù|a pair or set: glasses, earrings, earmuffs, gloves|一副眼鏡・一副耳環
-支|zhī|watches|一支手錶
 套|tào|a set, a suit|一套西裝`],
 ['Shopping (your cards)',`斤|jīn|Chinese weight: 600 grams|一斤葡萄
 磅|bàng|pound (lb)|一磅牛肉
@@ -919,7 +917,7 @@ const CN=Object.keys(CC);
 const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)+(n>>8&255)+(n&255))/3};
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16),c=v=>Math.max(0,Math.min(255,Math.round(v*f)));return'#'+((1<<24)|(c(n>>16)<<16)|(c(n>>8&255)<<8)|c(n&255)).toString(16).slice(1)};
 const dk=h=>lum(h)<70?shade(h,2.2):shade(h,.75);
-const ACC={hat:{zh:'帽子',mw:'頂',v:'戴',col:1,en:'hat',p:.3},earmuffs:{zh:'耳罩',mw:'副',v:'戴',col:1,en:'earmuffs',p:.15},glasses:{zh:'眼鏡',mw:'副',v:'戴',col:0,en:'glasses',p:.2},sun:{zh:'太陽眼鏡',mw:'副',v:'戴',col:0,en:'sunglasses',p:.12},earrings:{zh:'耳環',mw:'副',v:'戴',col:0,en:'earrings',p:.18},necklace:{zh:'項鍊',mw:'條',v:'戴',col:1,en:'necklace',p:.15},scarf:{zh:'圍巾',mw:'條',v:'戴',col:1,en:'scarf',p:.15},watch:{zh:'手錶',mw:'支',v:'戴',col:1,en:'watch',p:.15},gloves:{zh:'手套',mw:'副',v:'戴',col:1,en:'gloves',p:.12},mask:{zh:'口罩',mw:'個',v:'戴',col:1,en:'face mask',p:.1},tie:{zh:'領帶',mw:'條',v:'打',col:1,en:'tie',p:.5}};
+const ACC={hat:{zh:'帽子',mw:'頂',v:'戴',col:1,en:'hat',p:.3},earmuffs:{zh:'耳罩',mw:'',v:'戴',col:1,en:'earmuffs',p:.15},glasses:{zh:'眼鏡',mw:'',v:'戴',col:0,en:'glasses',p:.2},sun:{zh:'太陽眼鏡',mw:'',v:'戴',col:0,en:'sunglasses',p:.12},earrings:{zh:'耳環',mw:'',v:'戴',col:0,en:'earrings',p:.18},necklace:{zh:'項鍊',mw:'條',v:'戴',col:1,en:'necklace',p:.15},scarf:{zh:'圍巾',mw:'條',v:'戴',col:1,en:'scarf',p:.15},watch:{zh:'手錶',mw:'',v:'戴',col:1,en:'watch',p:.15},gloves:{zh:'手套',mw:'',v:'戴',col:1,en:'gloves',p:.12},mask:{zh:'口罩',mw:'個',v:'戴',col:1,en:'face mask',p:.1},tie:{zh:'領帶',mw:'條',v:'打',col:1,en:'tie',p:.5}};
 const AK=Object.keys(ACC),CONF={hat:'earmuffs',earmuffs:'hat',glasses:'sun',sun:'glasses',scarf:'necklace',necklace:'scarf'};
 const accOf=p=>p.acc||Object.fromEntries([['hat',p.hat],['glasses',p.glasses],['scarf',p.scarf]].filter(e=>e[1]));
 const capOf=p=>{const A=accOf(p);return[p.dress?`${p.dress.c}${p.dress.t||'洋裝'}`:`${p.top.c}${p.top.t}`,p.dress?'':`${p.bottom.c}${p.bottom.t}`,`${p.shoes.c}${p.shoes.t}`,...AK.filter(a=>A[a]).map(a=>A[a]===true?ACC[a].zh:A[a]+ACC[a].zh)].filter(Boolean).join('・')};
@@ -1020,14 +1018,13 @@ clothes:['clothing','clothing','T恤、西裝、旗袍、棉襖、洋裝、褲�
 chuan:['a 穿 phrase','穿 phrases','穿T恤、穿西裝、穿旗袍、穿棉襖、穿洋裝、穿褲子、穿鞋子'],
 dai:['a 戴 phrase','戴 phrases','戴帽子、戴眼鏡、戴耳環、戴耳罩、戴手錶、戴項鍊、戴手套、戴口罩'],
 acc:['an accessory','accessories','耳罩、耳環、眼鏡、項鍊、手錶、手套、圍巾、口罩'],
-fu:['counted with 副','counted with 副','一副眼鏡、一副耳環、一副耳罩、一副手套'],
 jian:['counted with 件','counted with 件','一件T恤、一件西裝、一件旗袍、一件棉襖、一件洋裝'],
 nonjian:['counted with a different measure word','other measure words','一條褲子、一雙鞋子、一頂帽子、一雙筷子、一串葡萄',true],
 house:['a part of a house','parts of a house','前院、後院、陽台、花園、游泳池、浴室、廚房'],
 hometype:['a type of home or building','types of homes and buildings','洋房、公寓、大樓'],
 loc:['a location word','location words','上面、下面、前面、後面、左邊、右邊、旁邊、對面'],
 title:['a title for a person','titles for people','先生、太太、小姐']};
-const PAIRS=[['acc','clothes'],['fu','jian'],['drink','bfood'],['cfood','afood'],['fruit','meat'],['taste','color'],['sugar','money'],['money','deal'],['clothes','house'],['chuan','dai'],['jian','nonjian'],['house','hometype'],['loc','title'],['fruit','drink'],['clothes','color']];
+const PAIRS=[['acc','clothes'],['drink','bfood'],['cfood','afood'],['fruit','meat'],['taste','color'],['sugar','money'],['money','deal'],['clothes','house'],['chuan','dai'],['jian','nonjian'],['house','hometype'],['loc','title'],['fruit','drink'],['clothes','color']];
 
 const Q=[
 {s:'v',q:'「油條」 is a…',o:['steamed bun','Chinese doughnut','rice roll','soy milk'],c:1,x:'油條 yóutiáo is the fried “Chinese doughnut” eaten with 豆漿. Steamed bun = 饅頭, rice roll = 飯糰, soy milk = 豆漿.'},
@@ -1223,7 +1220,7 @@ else if(i.k==='shoes')q.shoes.c=other(SC,q.shoes.c);
 else if(i.k==='acc'){if(ACC[i.a].col&&rnd(2))q.acc[i.a]=other(CN,q.acc[i.a]);else delete q.acc[i.a]}
 else if(i.k==='no'){if(i.a==='tie'&&!tieOK(q))return q;q.acc[i.a]=ACC[i.a].col?pick(CN):true;if(CONF[i.a])delete q.acc[CONF[i.a]]}
 return q}
-const phr=i=>i.k==='acc'?`一${ACC[i.a].mw}${i.c?i.c+'的':''}${ACC[i.a].zh}`:({top:`一件${i.c}的${i.t}`,bottom:`一條${i.c}的褲子`,dress:`一件${i.c}的${i.t}`,shoes:`一雙${i.c}的鞋子`})[i.k];
+const phr=i=>i.k==='acc'?`${ACC[i.a].mw?'一'+ACC[i.a].mw:''}${i.c?i.c+'的':''}${ACC[i.a].zh}`:({top:`一件${i.c}的${i.t}`,bottom:`一條${i.c}的褲子`,dress:`一件${i.c}的${i.t}`,shoes:`一雙${i.c}的鞋子`})[i.k];
 const joinZh=a=>a.length<2?a[0]:a.slice(0,-1).join('、')+'和'+a[a.length-1];
 function whoText(D){const subj=pick(['這個人','我的朋友','我的同學']),wear=D.filter(i=>['top','bottom','dress','shoes'].includes(i.k)).map(phr),dai=D.filter(i=>i.k==='acc'&&i.a!=='tie').map(phr),tie=D.find(i=>i.k==='acc'&&i.a==='tie'),neg=D.filter(i=>i.k==='no');
 let t=`${subj}穿著${joinZh(wear)}`;if(dai.length)t+=`，還戴著${joinZh(dai)}`;if(tie)t+=`，${dai.length?'也':'還'}打著${phr(tie)}`;
@@ -1316,8 +1313,8 @@ function near(it){const pe=plain(it.e),ds=[];for(const v of [...shuffle(VOC.filt
 function pickWord(used){const it=pick(VOC.filter(v=>v.t!=='mw'&&!used.has(v.h)));used.add(it.h);return it}
 /* part A */
 function tVocab(used){const it=pickWord(used),ds=near(it),x=`${it.h} ${it.p} = ${it.e}.`;return rnd(2)?mkq('v',`「${it.h}」 means…`,plain(it.e),ds.map(d=>plain(d.e)),x):mkq('v',`Which word means “${plain(it.e)}”?`,it.h,ds.map(d=>d.h),x)}
-const MWQ=[['T恤','件',['件']],['旗袍','件',['件']],['洋裝','件',['件']],['棉襖','件',['件']],['西裝','套',['套','件']],['褲子','條',['條']],['魚','條',['條','盤']],['油條','條',['條','份','個']],['鞋子','雙',['雙']],['筷子','雙',['雙','副']],['眼鏡','副',['副']],['耳環','副',['副']],['耳罩','副',['副','個']],['手套','副',['副','雙']],['項鍊','條',['條']],['圍巾','條',['條']],['領帶','條',['條']],['手錶','支',['支','個']],['帽子','頂',['頂','個']],['葡萄','串',['串','斤','盒','袋','箱','份']],['香蕉','串',['串','斤','袋','箱','個','份','支']],['花','束',['束','個','支']],['豆漿','杯',['杯','瓶','份']],['冰茶','杯',['杯','瓶','份']],['可樂','瓶',['瓶','杯','罐','箱','份']],['鍋貼','盤',['盤','份','個']],['炒飯','盤',['盤','碗','份']],['蛋餅','份',['份','個','盤']],['飯糰','個',['個','份']],['漢堡','個',['個','份']]];
-const MWP=['件','條','雙','頂','串','束','杯','盤','份','個','套','斤','瓶','箱','副','支'];
+const MWQ=[['T恤','件',['件']],['旗袍','件',['件']],['洋裝','件',['件']],['棉襖','件',['件']],['西裝','套',['套','件']],['褲子','條',['條']],['魚','條',['條','盤']],['油條','條',['條','份','個']],['鞋子','雙',['雙']],['筷子','雙',['雙']],['項鍊','條',['條']],['圍巾','條',['條']],['領帶','條',['條']],['帽子','頂',['頂','個']],['葡萄','串',['串','斤','盒','袋','箱','份']],['香蕉','串',['串','斤','袋','箱','個','份']],['花','束',['束','個']],['豆漿','杯',['杯','瓶','份']],['冰茶','杯',['杯','瓶','份']],['可樂','瓶',['瓶','杯','罐','箱','份']],['鍋貼','盤',['盤','份','個']],['炒飯','盤',['盤','碗','份']],['蛋餅','份',['份','個','盤']],['飯糰','個',['個','份']],['漢堡','個',['個','份']]];
+const MWP=['件','條','雙','頂','串','束','杯','盤','份','個','套','斤','瓶','箱'];
 function tMW(used){const [n,m,ok]=pick(MWQ.filter(r=>!used.has('mw'+r[0])));used.add('mw'+n);return mkq('v',`一＿＿${n}`,m,shuffle(MWP.filter(x=>!ok.includes(x))).slice(0,3),`${n} is counted with ${m}: 一${m}${n}.`)}
 /* part B */
 const DRK=[['豆漿','soy milk'],['米漿','rice milk'],['冰茶','iced tea'],['果汁','juice']],SUG=[['正常','normal sugar'],['半糖','half sugar'],['少糖','less sugar'],['無糖','no sugar']];
@@ -1332,11 +1329,11 @@ function lDeal(){const [it,m,e,ps]=pick(DEALIT),P=pick(ps),step=P>=200?100:20;
 if(rnd(2))return mkq('l',`How much is the ${e} today?`,P/2+' 塊',nums(P/2,[P,P*2,P/2+step]).map(v=>v+' 塊'),`半價 = half price: ${P} ÷ 2 = ${P/2}.`,{a:`這${m}${it}${zh(P)}塊，今天半價。`});
 return mkq('l','The customer gets two. How much do they pay?',P+' 塊',nums(P,[P*2,P/2,P*2+step]).map(v=>v+' 塊'),`買一送一 = buy one, get one free, so two cost ${P}.`,{a:`這${m}${it}${zh(P)}塊，今天買一送一。我要兩${m}。`})}
 function lColor(){const cs=shuffle(CN).slice(0,4),dr=!rnd(3),top=dr?pick(['洋裝','旗袍']):pick(TOPS);
-const [az,am]=pick([['帽子','頂'],['耳罩','副'],['圍巾','條'],['手套','副'],['項鍊','條']]);
+const [az,am]=pick([['帽子','頂'],['耳罩',''],['圍巾','條'],['手套',''],['項鍊','條']]);
 const items=dr?[[top,'件',cs[0]],['鞋子','雙',cs[1]],[az,am,cs[2]]]:[[top,'件',cs[0]],['褲子','條',cs[1]],[az,am,cs[2]]];
-const a=dr?`我明天穿一件${cs[0]}的${top}和一雙${cs[1]}的鞋子，還要戴一${am}${cs[2]}的${az}。`:`我明天穿一件${cs[0]}的${top}和一條${cs[1]}的褲子，還要戴一${am}${cs[2]}的${az}。`;
+const a=dr?`我明天穿一件${cs[0]}的${top}和一雙${cs[1]}的鞋子，還要戴${am?'一'+am:''}${cs[2]}的${az}。`:`我明天穿一件${cs[0]}的${top}和一條${cs[1]}的褲子，還要戴${am?'一'+am:''}${cs[2]}的${az}。`;
 const k=rnd(3),[it,m,c]=items[k],pl=['褲子','鞋子','耳罩','手套'].includes(it);
-return mkq('l',`What color ${pl?'are':'is'} the ${CLEN[it]}?`,COLEN[c],cs.filter(x=>x!==c).map(x=>COLEN[x]),`一${m}${c}的${it} = ${COLEN[c]} ${CLEN[it]}.`,{a})}
+return mkq('l',`What color ${pl?'are':'is'} the ${CLEN[it]}?`,COLEN[c],cs.filter(x=>x!==c).map(x=>COLEN[x]),`${m?'一'+m:''}${c}的${it} = ${COLEN[c]} ${CLEN[it]}.`,{a})}
 const PAIRSL=[['廚房','浴室'],['浴室','廚房'],['樹','游泳池'],['游泳池','樹'],['花園','樹'],['樹','花園'],['游泳池','花園'],['花園','游泳池']];
 const CLAUSE=[['陽台在二樓','on the 2nd floor','陽台'],['冰箱在廚房裡','in the kitchen','冰箱'],['游泳池在後院裡','in the backyard','游泳池'],['花園在前院裡','in the front yard','花園']];
 function lPlace(){const [A,B]=pick(PAIRSL),di=rnd(DIRS.length),[dz,de]=DIRS[di],od=DIRS[(di+1+rnd(DIRS.length-1))%DIRS.length];
@@ -1401,7 +1398,7 @@ const SPG=[
 ()=>{const [th,pl]=pick([['冰箱','廚房'],['游泳池','後院'],['花園','前院'],['我的書包','房間']]);return mkq('p',`${th}＿＿${pl}裡。`,'在',['有','是','往'],'Thing + 在 + place: the … is in the ….')},
 ()=>mkq('p',`我們去吃${pick(FOODS)}，＿＿？`,'怎麼樣',['還是','什麼','都可以'],'…，怎麼樣？ makes a suggestion: how about …?'),
 ()=>{if(rnd(2))return mkq('p',`這杯${pick(['豆漿','米漿','果汁','冰茶','熱茶'])}很＿＿。`,'好喝',['好吃','好看','好像'],'好喝 is for drinks; 好吃 is for food.');const [f,m]=pick([['飯糰','個'],['漢堡','個'],['燒餅','個'],['炒飯','盤'],['鍋貼','盤']]);return mkq('p',`這${m}${f}很＿＿。`,'好吃',['好喝','好看','好像'],'好吃 is for food; 好喝 is for drinks.')},
-()=>{const c=pick(CN);if(rnd(2)){const [z,m]=pick([['帽子','頂'],['耳罩','副'],['項鍊','條'],['手錶','支'],['圍巾','條']]),bare=pick([0,0,1]),[bz,bm]=pick([['眼鏡','副'],['耳環','副']]);return mkq('p',bare?`她＿＿著一${bm}${bz}。`:`她＿＿著一${m}${c}的${z}。`,'戴',['穿','配','做'],'Hats and accessories take 戴.')}const [it,m]=pick(CLS.filter(x=>x[0]!=='帽子'));return mkq('p',`他＿＿著一${m}${c}的${it}。`,'穿',['戴','配','做'],'Clothes and shoes take 穿.')},
+()=>{const c=pick(CN);if(rnd(2)){const [z,m]=pick([['帽子','頂'],['耳罩',''],['項鍊','條'],['手錶',''],['圍巾','條']]),bare=pick([0,0,1]),bz=pick(['眼鏡','耳環']);return mkq('p',bare?`她＿＿著${bz}。`:`她＿＿著${m?'一'+m:''}${c}的${z}。`,'戴',['穿','配','做'],'Hats and accessories take 戴.')}const [it,m]=pick(CLS.filter(x=>x[0]!=='帽子'));return mkq('p',`他＿＿著一${m}${c}的${it}。`,'穿',['戴','配','做'],'Clothes and shoes take 穿.')},
 ()=>{const [f,u]=pick(FRU);return mkq('p',`老闆，${f}＿＿？ 一${u}${zh(pick([40,50,60,80,100,120]))}塊。`,'怎麼賣',['什麼賣','賣怎麼','幾賣'],'怎麼賣 asks the price per unit.')},
 ()=>{const [it,m]=pick(CLS);return mkq('p',`你＿＿這${m}${it}怎麼樣？`,'覺得',['知道','看到','拿'],'覺得 = to think (an opinion). 你覺得怎麼樣？ = What do you think?')},
 ()=>{const [c1,c2]=shuffle(CN).slice(0,2);return mkq('p',`${c1}的T恤＿＿${c2}的褲子很好看。`,'配',['穿','戴','做'],'A 配 B = A goes with B.')}];
