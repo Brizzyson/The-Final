@@ -124,6 +124,7 @@ h1,h2,h3,h4{line-height:1.1;letter-spacing:-.01em;margin:0}
 <button data-go="g-traps">Scantron traps</button>
 </div>
 <p class="lead">Tap any word or sentence to hear it. Quiz yourself on these words in <a href="#drills">Drills</a>. Topic words come from your flashcard sets (August to November). Groups marked <b>core</b> aren’t on those cards, but the exam needs them: colors, 穿 / 戴, extra location and direction words, and food measure words.</p>
+<div class="abar-wrap"><div class="abar-slot"></div></div>
 
 <section class="sec" id="g-food"><div class="wrap">
 <header><h2 class="zh">中國菜<span class="en">Chinese food</span></h2><p>From your L11 and page 3 food cards: Chinese and American food, drinks, tastes, and words for talking about food.</p></header>
@@ -406,6 +407,7 @@ h1,h2,h3,h4{line-height:1.1;letter-spacing:-.01em;margin:0}
 <label><input type="checkbox" id="fc-only"> Only cards marked “study again”</label>
 <button class="ghost" id="fc-shuffle">Shuffle</button>
 </div>
+<div class="abar-slot"></div>
 <div class="card" id="fc-card" tabindex="0" role="button" aria-label="Flashcard, press to flip"><div class="inner"><div class="face front" id="fc-front"></div><div class="face back" id="fc-back"></div></div></div>
 <div class="bar">
 <button id="fc-prev">← Prev</button><button id="fc-again">Study again</button><button id="fc-say">▶ Hear it</button><button id="fc-know">Got it</button><button id="fc-next">Next →</button>
@@ -424,6 +426,12 @@ h1,h2,h3,h4{line-height:1.1;letter-spacing:-.01em;margin:0}
 .dp{font-size:21px;line-height:1.8;margin:0 0 10px;background:var(--card);border-radius:10px;padding:12px 14px}
 .nx{margin-top:14px}
 .nx[hidden]{display:none}
+.abar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.a-l{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600}
+.a-voice{font:inherit;font-size:16px;font-weight:400;min-height:44px;max-width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:6px 10px}
+.a-tip{margin:6px 0 0}
+.a-tip:empty{display:none}
+.abar-wrap{padding:0 max(5vw,16px) 16px;max-width:calc(1240px + 10vw);margin:0 auto}
 .scene{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#eef2f5;border:2px solid var(--ink);border-radius:14px;padding:12px 8px 10px;color:#1b1a19;margin-bottom:6px}
 @media(max-width:560px){.scene{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fig{background:none;border:2px solid transparent;border-radius:12px;padding:4px 2px;display:grid;justify-items:center;align-content:start;gap:4px;color:#1b1a19}
@@ -456,6 +464,7 @@ button.fig:hover{background:#fff}
 .vans[hidden]{display:none}
 .vans .w{background:var(--card);border-radius:10px;border:0;padding:10px 12px}
 </style>
+<div class="abar-slot"></div>
 <div class="box"><h3 class="dh">Vocab recognition <span class="tally" id="vr-tally"></span></h3>
 <div class="vctl">
 <div class="decks" id="vr-decks" aria-label="Topic"></div>
@@ -1072,12 +1081,28 @@ const Q=[
 {s:'p',q:'這件T恤配這條褲子，你＿＿怎麼樣？',o:['覺得','知道','看到','拿'],c:0,x:'覺得 = to think (an opinion). 你覺得怎麼樣？ = What do you think?'},
 {s:'p',q:'老闆，葡萄＿＿？ 一斤一百塊。',o:['怎麼賣','什麼賣','賣怎麼','幾賣'],c:0,x:'怎麼賣 asks the price per unit, common at markets.'}];
 
-/* speech */
-const syn=window.speechSynthesis;let voice=null;
-function vstat(){const el=$('#vs');if(!el)return;el.textContent=!syn?`This browser can’t play audio. Open “Show script” under each question instead.`:voice?`Audio uses your device’s Chinese voice (${voice.name}). Play each clip as often as you like; the real test may play it only once or twice.`:`If Play stays silent, your device has no Chinese voice. Open “Show script” to read the clip instead.`}
-function pickVoice(){try{const vs=syn.getVoices();voice=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang)&&!/HK|yue/i.test(v.lang+v.name))||null}catch(e){}vstat()}
-if(syn){pickVoice();try{syn.addEventListener('voiceschanged',pickVoice)}catch(e){}}
-function say(t,r){if(!syn)return;try{syn.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'zh-TW';if(voice)u.voice=voice;u.rate=r||.85;syn.speak(u)}catch(e){}}
+/* speech: clearest voice first, adjustable speed, sentence by sentence */
+const syn=window.speechSynthesis;let voice=null,voices=[];
+const VS={rate:load('zh2.rate',.65),uri:load('zh2.voice','')};
+const SPEEDS=[['Very slow',.5],['Slow',.65],['Normal',.85],['Fast',1]];
+const isApple=/Mac|iPhone|iPad/.test(navigator.userAgent);
+function vscore(v){const n=(v.name+' '+(v.voiceURI||'')).toLowerCase(),l=(v.lang||'').toLowerCase().replace('_','-');let s=0;
+if(/natural|neural|online/.test(n))s+=60;if(/premium/.test(n))s+=50;if(/enhanced/.test(n))s+=40;if(/google/.test(n))s+=30;
+if(l==='zh-tw'||/taiwan|臺灣|台灣/.test(n))s+=20;else if(l==='zh-cn'||l.startsWith('cmn'))s+=8;if(v.localService===false)s+=5;return s}
+function loadVoices(){try{voices=syn.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang)&&!/hk|yue|cantonese|粵/i.test(v.lang+' '+v.name)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){voices=[]}
+voice=voices.find(v=>v.voiceURI===VS.uri)||voices[0]||null;fillBars();vstat()}
+function tipText(){if(!syn)return'This browser can’t play audio. Use “Show script” in the test instead.';
+if(!voices.length)return isApple?'No Chinese voice found. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (Taiwan).':'No Chinese voice found. On Windows: Settings → Time & language → Speech → Add voices → Chinese (Traditional, Taiwan). Or open this page in Microsoft Edge or Google Chrome.';
+if(vscore(voices[0])<30)return isApple?'For a clearer voice, download an Enhanced or Premium Chinese (Taiwan) voice in Settings → Accessibility → Spoken Content → Voices, then pick it here.':'For a clearer voice, open this page in Microsoft Edge (its “Natural” voices are the clearest) or Google Chrome.';return''}
+function barHTML(){return`<div class="abar"><label class="a-l">Voice <select class="a-voice">${voices.length?voices.map((v,k)=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${k===0?' · clearest':''}</option>`).join(''):'<option>No Chinese voice found</option>'}</select></label><div class="seg" role="group" aria-label="Speaking speed">${SPEEDS.map(([n,r])=>`<button data-spd="${r}" aria-pressed="false">${n}</button>`).join('')}</div><button class="pill a-test">▶ Test voice</button></div><p class="note a-tip"></p>`}
+function syncBars(){document.querySelectorAll('.a-voice').forEach(x=>{if(voice)x.value=voice.voiceURI;x.disabled=!voices.length});document.querySelectorAll('[data-spd]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(VS.rate-+b.dataset.spd)<.01)));document.querySelectorAll('.a-tip').forEach(t=>t.textContent=tipText())}
+function fillBars(){document.querySelectorAll('.abar-slot').forEach(el=>{el.innerHTML=barHTML()});syncBars()}
+function vstat(){const el=$('#vs');if(!el)return;fillBars();el.textContent=voice?`Audio: ${voice.name}. Change the voice or speed above. Play each clip as often as you like; the real test may play it only once or twice.`:(syn?'If Play stays silent, open “Show script” to read the clip.':'')}
+function chunks(t){const out=[];String(t).replace(/[^。！？!?」』]+[。！？!?]*[」』]*/g,m=>{m=m.trim();if(!m)return;if(m.length>40)m.replace(/，/g,'，\n').split('\n').forEach(x=>{x=x.trim();if(x)out.push(x)});else out.push(m)});return out.length?out:[t]}
+function say(t,mult){if(!syn)return;try{syn.cancel();const r=Math.max(.3,Math.min(1.5,VS.rate*(mult||1)));chunks(t).forEach(c=>{const u=new SpeechSynthesisUtterance(c);u.lang=voice?voice.lang:'zh-TW';if(voice)u.voice=voice;u.rate=r;u.pitch=1;syn.speak(u)})}catch(e){}}
+document.addEventListener('change',e=>{const x=e.target.closest('.a-voice');if(!x)return;voice=voices.find(v=>v.voiceURI===x.value)||voice;VS.uri=voice?voice.voiceURI:'';save('zh2.voice',VS.uri);syncBars();vstat();say('你好！歡迎光臨。')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-spd]');if(b){VS.rate=+b.dataset.spd;save('zh2.rate',VS.rate);syncBars();say('這是現在的速度。');return}if(e.target.closest('.a-test'))say('你好！歡迎光臨。請問，你要點什麼？')});
+if(syn){loadVoices();try{syn.addEventListener('voiceschanged',loadVoices)}catch(e){}}
 
 /* guide */
 const wordHTML=r=>`<button class="w" data-say="${esc(r[0])}"><span class="zh">${esc(r[0])}</span><span class="py">${esc(r[1])}</span><span class="en">${esc(r[2])}</span></button>`;
@@ -1398,7 +1423,7 @@ function prog(){const n=Object.keys(TEST.ans).length;$('#t-prog').textContent=`$
 function renderTest(){
 let h='',part='';const seen={};
 TEST.qs.forEach((q,i)=>{
-if(q.s!==part){if(part)h+='</div>';part=q.s;h+=`<div class="part"><h3>${PART[q.s]}<span>${TEST.qs.filter(x=>x.s===q.s).length} questions</span></h3>`+(q.s==='l'?'<p class="vs" id="vs"></p>':'')}
+if(q.s!==part){if(part)h+='</div>';part=q.s;h+=`<div class="part"><h3>${PART[q.s]}<span>${TEST.qs.filter(x=>x.s===q.s).length} questions</span></h3>`+(q.s==='l'?'<div class="abar-slot" style="margin-top:10px"></div><p class="vs" id="vs"></p>':'')}
 if(q.pas&&!seen[q.pas]){seen[q.pas]=1;const p=TEST.pas[q.pas];
 if(p.who)h+=`<div class="pas"><h4 class="zh">${esc(p.t)}</h4>${sceneHTML(p.ppl,false)}<p class="gl">${esc(p.g)}</p></div>`;
 else{if(p.menu&&!seen.menu){seen.menu=1;h+=`<div style="margin-top:14px">${menuHTML()}</div>`}h+=`<div class="pas"><h4 class="zh">${esc(p.t)}<button class="pill" data-say="${esc(p.x)}">▶ Hear it</button></h4><p class="zh">${esc(p.x)}</p><p class="gl">${esc(p.g)}</p></div>`}}
@@ -1431,8 +1456,8 @@ renderTest();
 document.addEventListener('click',e=>{
 const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
 const o=e.target.closest('.opt[data-q]');if(o){pickOpt(+o.dataset.q,+o.dataset.j);return}
-const d=e.target.closest('[data-dlg-say]');if(d){say(DLG[d.dataset.dlgSay].map(l=>l[1]).join('　'),.9);return}
-const s=e.target.closest('[data-say]');if(s)say(s.dataset.say,+s.dataset.rate||.85);
+const d=e.target.closest('[data-dlg-say]');if(d){say(DLG[d.dataset.dlgSay].map(l=>l[1]).join(''));return}
+const s=e.target.closest('[data-say]');if(s)say(s.dataset.say,s.dataset.rate?.75:1);
 });
 }
 </script>
